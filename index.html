@@ -1,0 +1,3769 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b5e4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Esercizi a Casa">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<title>Esercizi a Casa — Routine &amp; Scheda Settimanale</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-alt: #edf3ef;
+    --primary: #1b5e4b;
+    --primary-hover: #14493a;
+    --primary-soft: #e2f1eb;
+    --accent: #2e7d62;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --warn: #92400e;
+    --warn-soft: #fef3c7;
+    --yt: #b91c1c;
+    --yt-soft: #fef2f2;
+    --info: #1d4ed8;
+    --info-soft: #eff6ff;
+    --text: #16231e;
+    --text-muted: #4b5d56;
+    --border: #d5e0da;
+    --radius: 14px;
+    --shadow: 0 2px 8px rgba(22, 35, 30, 0.07);
+    --font-scale: 1;
+    --nav-height: 68px;
+  }
+
+  [data-font="large"] { --font-scale: 1.12; }
+  [data-font="xlarge"] { --font-scale: 1.24; }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: calc(16px * var(--font-scale));
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    padding-bottom: calc(var(--nav-height) + 24px);
+  }
+
+  :focus-visible {
+    outline: 3px solid #0ea5e9;
+    outline-offset: 2px;
+  }
+
+  /* Header */
+  .app-header {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 16px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .app-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .app-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  /* Main container */
+  .main-wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    touch-action: manipulation;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-secondary {
+    background: var(--surface-alt);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .btn-secondary:hover:not(:disabled) { background: #e1ebe4; }
+  .btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+    border-color: #fecaca;
+  }
+  .btn-danger:hover:not(:disabled) { background: #fecaca; }
+  .btn-video {
+    background: var(--yt-soft);
+    color: var(--yt);
+    border-color: #fecaca;
+  }
+  .btn-video:hover:not(:disabled) { background: #fee2e2; }
+  .btn-info {
+    background: var(--info-soft);
+    color: var(--info);
+    border-color: #bfdbfe;
+  }
+  .btn-info:hover:not(:disabled) { background: #dbeafe; }
+  .btn-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+    border-color: #fde68a;
+  }
+  .btn-warn:hover:not(:disabled) { background: #fde68a; }
+  .btn-sm {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.88rem;
+  }
+  .btn-lg {
+    min-height: 54px;
+    padding: 12px 20px;
+    font-size: 1.02rem;
+  }
+  .btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  .btn-block { width: 100%; }
+
+  /* Quick mode bar */
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    align-items: center;
+  }
+  .seated-banner {
+    background: var(--info-soft);
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Progress bar */
+  .progress-wrap {
+    margin: 12px 0 6px;
+  }
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .progress-track {
+    height: 14px;
+    background: var(--surface-alt);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Day pills strip */
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .day-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 6px 2px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .day-pill.is-today {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+  }
+  .day-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .day-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-top: 4px;
+    background: transparent;
+  }
+  .day-pill.has-plan .day-dot { background: #94a3b8; }
+  .day-pill.active.has-plan .day-dot { background: #a7f3d0; }
+  .day-pill.is-done .day-dot { background: #16a34a; }
+  .day-pill.active.is-done .day-dot { background: #bbf7d0; }
+
+  /* Exercise checklist item */
+  .ex-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .ex-item.done {
+    background: #f2fbf6;
+    border-color: #86efac;
+  }
+  .ex-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .check-btn {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--primary);
+    background: #fff;
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-top: 2px;
+  }
+  .ex-item.done .check-btn {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .ex-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ex-content-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .ex-text-col {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ex-illus-btn {
+    flex: 0 0 auto;
+    width: 108px;
+    height: 90px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f3f9f6;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .ex-illus-btn:hover {
+    border-color: var(--primary);
+    transform: scale(1.02);
+  }
+  .ex-illus-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .ex-illus-zoom {
+    position: absolute;
+    right: 4px;
+    bottom: 3px;
+    font-size: 0.7rem;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 6px;
+    padding: 0 4px;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  .ex-name {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  .ex-item.done .ex-name {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+  .ex-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge-target {
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+  .badge-rest {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .badge-seated {
+    background: var(--info-soft);
+    color: var(--info);
+  }
+  .ex-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  .ex-note {
+    margin: 6px 0 0;
+    font-size: 0.86rem;
+    color: var(--warn);
+    background: var(--warn-soft);
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  /* Walk card on rest day */
+  .walk-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--primary);
+    background: #fff;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    margin: 12px 0;
+  }
+  .walk-btn.done {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  /* Wellness feedback card */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 10px 0 12px;
+  }
+  .mood-btn {
+    min-height: 62px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .mood-btn .mood-ico { font-size: 1.45rem; line-height: 1; }
+  .mood-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Preview & Guided Mode SVG */
+  .preview-svg-box {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto 14px;
+    background: #f3f9f6;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .preview-svg-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Guided Session Modal */
+  .guided-box {
+    max-width: 620px;
+  }
+  .guided-step-meta {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+  .guided-handsfree-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .guided-handsfree-bar .btn {
+    flex: 1 1 160px;
+  }
+  .btn-active-mode {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn-active-mode:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+  .voice-status {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .guided-mini-timer {
+    background: #102a22;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .guided-mini-display {
+    font-size: 2.1rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    margin: 4px 0 8px;
+  }
+  .guided-mini-display.finished { color: #fde047; }
+  .guided-nav-foot {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* Timer Bar (persistent when open) */
+  .timer-panel {
+    background: #102a22;
+    color: #ffffff;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+  .timer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .timer-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #a7f3d0;
+  }
+  .timer-display {
+    font-size: 2.6rem;
+    font-weight: 800;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    margin: 6px 0 12px;
+  }
+  .timer-display.finished {
+    color: #fde047;
+  }
+  .timer-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .timer-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .preset-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+  /* Forms & Filters */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .input, .select, .textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .textarea {
+    min-height: 84px;
+    resize: vertical;
+  }
+  .filter-bar .input { flex: 2 1 180px; }
+  .filter-bar .select { flex: 1 1 150px; }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+  .form-label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 5px;
+  }
+  .form-hint {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .form-error {
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* Weekly cards */
+  .week-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .week-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .week-day-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+  }
+  .week-ex-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .week-ex-list li { margin-bottom: 4px; }
+  .week-feedback {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    background: var(--surface-alt);
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  /* Schedule editor list */
+  .sched-pick-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #fff;
+  }
+  .sched-pick-item input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    accent-color: var(--primary);
+    flex: 0 0 auto;
+    cursor: pointer;
+  }
+  .sched-pick-info {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .sched-pick-order {
+    display: flex;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+
+  /* Bottom navigation */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--nav-height);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 30;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 6px 4px;
+  }
+  .nav-btn .nav-ico {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .nav-btn.active {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 20, 0.58);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--nav-height) + 14px);
+    transform: translateX(-50%);
+    background: #16231e;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 60;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { display: block; }
+
+  .empty-box {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--text-muted);
+  }
+
+  .row-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .safety-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+  }
+
+  /* Guide modal styling */
+  .guide-section {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .guide-section h4 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  .guide-list li {
+    margin-bottom: 5px;
+  }
+  .guide-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* PWA Update & Install banners */
+  .pwa-update-banner {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #78350f;
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .pwa-update-banner.show { display: flex; }
+
+  /* Print-only area */
+  #printSheet { display: none; }
+
+  @media (max-width: 480px) {
+    .ex-content-row { flex-direction: column; }
+    .ex-illus-btn { width: 132px; height: 104px; }
+    .guided-nav-foot { grid-template-columns: 1fr; }
+  }
+
+  @media (min-width: 720px) {
+    body { padding-bottom: 32px; }
+    .bottom-nav {
+      position: static;
+      max-width: 820px;
+      margin: 12px auto 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      height: auto;
+      padding: 6px;
+      gap: 6px;
+    }
+    .nav-btn {
+      flex-direction: row;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+    .toast { bottom: 24px; }
+  }
+
+  @media print {
+    body {
+      background: #fff;
+      color: #000;
+      padding: 0;
+      font-size: 11pt;
+    }
+    .app-header, .bottom-nav, .main-wrap, .modal-backdrop, .toast {
+      display: none !important;
+    }
+    #printSheet {
+      display: block !important;
+      padding: 0;
+    }
+    .print-title {
+      font-size: 16pt;
+      margin: 0 0 4px;
+      color: #1b5e4b;
+    }
+    .print-sub {
+      font-size: 10pt;
+      color: #444;
+      margin: 0 0 14px;
+    }
+    .print-day {
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+    .print-day h3 {
+      margin: 0 0 6px;
+      font-size: 12pt;
+      color: #1b5e4b;
+    }
+    .print-ex-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .print-ex-card {
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      page-break-inside: avoid;
+    }
+    .print-ex-svg {
+      width: 58px;
+      height: 48px;
+      flex: 0 0 auto;
+    }
+    .print-ex-svg svg {
+      width: 100%;
+      height: 100%;
+    }
+    .print-ex-info {
+      font-size: 9.2pt;
+      line-height: 1.3;
+    }
+    .print-safety {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border: 1px solid #999;
+      border-radius: 6px;
+      font-size: 9.5pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div>
+      <h1 class="app-title">Esercizi a Casa</h1>
+      <p class="app-subtitle" id="headerDate"></p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+      <button type="button" class="btn btn-warn btn-sm" id="btnInstallTop" style="display:none;" aria-label="Installa app sul dispositivo">
+        📲 Installa
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnOpenGuideTop" aria-label="Apri manuale istruzioni">
+        ❓ Guida
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnToggleTimerTop" aria-label="Apri o chiudi timer">
+        ⏱️ Timer
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="bottom-nav" aria-label="Navigazione principale">
+  <button type="button" class="nav-btn active" data-view="oggi">
+    <span class="nav-ico" aria-hidden="true">✅</span>
+    <span>Oggi</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="scheda">
+    <span class="nav-ico" aria-hidden="true">📅</span>
+    <span>Scheda</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="esercizi">
+    <span class="nav-ico" aria-hidden="true">📋</span>
+    <span>Esercizi</span>
+  </button>
+  <button type="button" class="nav-btn" data-view="impostazioni">
+    <span class="nav-ico" aria-hidden="true">⚙️</span>
+    <span>Opzioni</span>
+  </button>
+</nav>
+
+<main class="main-wrap">
+
+  <!-- BANNER AGGIORNAMENTO PWA -->
+  <section id="updateBanner" class="pwa-update-banner" role="alert" aria-live="polite">
+    <div style="font-weight:700;font-size:0.95rem;">
+      🔄 È disponibile una nuova versione dell'app!
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="btnApplyUpdate">Aggiorna ora</button>
+  </section>
+
+  <!-- TIMER INTEGRATO -->
+  <section id="timerPanel" class="timer-panel" style="display:none;" aria-label="Timer esercizi">
+    <div class="timer-head">
+      <span class="timer-label" id="timerTitle">Timer libero</span>
+      <button type="button" class="preset-btn" id="btnCloseTimer" aria-label="Chiudi timer">✕ Chiudi</button>
+    </div>
+    <div class="timer-display" id="timerDisplay" aria-live="polite">00:30</div>
+    <div class="timer-controls">
+      <button type="button" class="btn btn-primary btn-sm" id="btnTimerStart">▶ Avvia</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnTimerPause" style="display:none;">⏸ Pausa</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnTimerReset">↺ Ripeti</button>
+    </div>
+    <div class="timer-presets" id="timerPresets">
+      <button type="button" class="preset-btn" data-sec="15">15s</button>
+      <button type="button" class="preset-btn" data-sec="20">20s</button>
+      <button type="button" class="preset-btn" data-sec="30">30s</button>
+      <button type="button" class="preset-btn" data-sec="45">45s</button>
+      <button type="button" class="preset-btn" data-sec="60">1 min</button>
+      <button type="button" class="preset-btn" data-sec="180">3 min</button>
+    </div>
+  </section>
+
+  <!-- VISTA 1: OGGI (CHECKLIST) -->
+  <section id="view-oggi" class="view active" aria-label="Checklist giornaliera">
+    <div class="day-strip" id="dayStrip" role="tablist" aria-label="Giorni della settimana"></div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2 class="card-title" id="oggiTitle" style="margin-bottom:2px;">Routine di oggi</h2>
+          <div id="oggiSubtitle" style="font-size:0.88rem;color:var(--text-muted);"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnResetDay">↺ Azzera giorno</button>
+      </div>
+      <div class="progress-wrap" id="oggiProgressWrap">
+        <div class="progress-head">
+          <span id="oggiProgressText">0 / 0 completati</span>
+          <span id="oggiProgressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="oggiProgressFill"></div>
+        </div>
+      </div>
+      <div class="mode-bar" id="oggiModeBar" style="display:none;">
+        <button type="button" class="btn btn-primary" id="btnStartGuided" style="flex:1 1 200px;">▶ Avvia sessione guidata</button>
+        <button type="button" class="btn btn-info" id="btnToggleSeated" aria-pressed="false" style="flex:1 1 150px;">🪑 Solo da seduto</button>
+        <button type="button" class="btn btn-secondary" id="btnToggleLevel" style="flex:1 1 150px;">🎯 Livello: Principiante</button>
+      </div>
+    </div>
+
+    <div id="seatedBanner" class="seated-banner" style="display:none;">
+      <span><strong>Modalità giornata stanca attiva:</strong> stai vedendo solo gli esercizi eseguibili comodamente da seduto.</span>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnDisableSeated">Torna a tutti</button>
+    </div>
+
+    <div id="oggiList"></div>
+
+    <!-- DIARIO BENESSERE GIORNALIERO -->
+    <div id="wellnessCard" class="card" style="display:none;">
+      <h3 class="card-title" style="margin-bottom:4px;">Com'è andata oggi?</h3>
+      <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+        Segna come ti sei sentito: ti aiuta a regolare il ritmo e a tenere un diario per te o il tuo medico.
+      </p>
+      <div class="mood-grid" id="moodGrid">
+        <button type="button" class="mood-btn" data-mood="leggero">
+          <span class="mood-ico" aria-hidden="true">😊</span>
+          <span>Leggero</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="giusto">
+          <span class="mood-ico" aria-hidden="true">👍</span>
+          <span>Giusto sforzo</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="faticoso">
+          <span class="mood-ico" aria-hidden="true">😓</span>
+          <span>Faticoso</span>
+        </button>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label class="form-label" for="wellnessNote" style="font-size:0.86rem;">Nota veloce (opzionale)</label>
+        <input type="text" id="wellnessNote" class="input" maxlength="160" placeholder="Es. Tutto bene, oppure leggero fastidio al ginocchio dx">
+      </div>
+    </div>
+
+    <div class="safety-box">
+      <strong>Promemoria sicurezza:</strong> usa sempre una sedia stabile senza rotelle o una parete come appoggio. <strong>Non trattenere mai il respiro</strong> durante lo sforzo: espira quando ti alzi o spingi, inspira nel ritorno. Gli allungamenti finali vanno tenuti molto leggeri, senza mai forzare. Fermati subito in caso di dolore acuto, capogiri o affanno eccessivo.
+    </div>
+  </section>
+
+  <!-- VISTA 2: SCHEDA SETTIMANALE -->
+  <section id="view-scheda" class="view" aria-label="Scheda settimanale">
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <h2 class="card-title" style="margin-bottom:2px;">Scheda settimanale</h2>
+          <p style="margin:0;font-size:0.9rem;color:var(--text-muted);">
+            Personalizza i giorni di allenamento e di riposo, oppure stampa la scheda cartacea.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnPrintScheda">🖨️ Stampa scheda</button>
+      </div>
+      <div id="weekSummary" style="margin-top:10px;font-weight:600;color:var(--primary);"></div>
+    </div>
+    <div id="weekList"></div>
+  </section>
+
+  <!-- VISTA 3: ARCHIVIO ESERCIZI -->
+  <section id="view-esercizi" class="view" aria-label="Gestione esercizi">
+    <div class="card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <h2 class="card-title" style="margin:0;">Archivio esercizi</h2>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddExercise">+ Nuovo esercizio</button>
+      </div>
+      <div class="filter-bar">
+        <input type="search" id="searchExercise" class="input" placeholder="Cerca esercizio..." aria-label="Cerca esercizio">
+        <select id="filterCategory" class="select" aria-label="Filtra per categoria"></select>
+      </div>
+    </div>
+    <div id="exerciseArchiveList"></div>
+  </section>
+
+  <!-- VISTA 4: IMPOSTAZIONI & BACKUP -->
+  <section id="view-impostazioni" class="view" aria-label="Impostazioni e backup">
+    <div class="card">
+      <h2 class="card-title">Livello, leggibilità e audio</h2>
+      <div class="form-group">
+        <label class="form-label" for="optLevel">Livello del programma</label>
+        <select id="optLevel" class="select">
+          <option value="principiante">Principiante (2 serie · pause da 60s · ritmo graduale)</option>
+          <option value="allenato">Allenato (3 serie · pause da 45s · durata maggiore)</option>
+        </select>
+        <span class="form-hint">Adatta automaticamente serie, ripetizioni, tempi e recuperi senza perdere le tue spunte.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="optFontSize">Dimensione caratteri</label>
+        <select id="optFontSize" class="select">
+          <option value="normal">Normale</option>
+          <option value="large">Grande</option>
+          <option value="xlarge">Molto grande</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;">
+          <input type="checkbox" id="optSound" style="width:22px;height:22px;accent-color:var(--primary);">
+          Segnale sonoro a fine timer
+        </label>
+      </div>
+    </div>
+
+    <div class="card" id="installCard" style="display:none;">
+      <h2 class="card-title">Installa come app sul dispositivo</h2>
+      <p id="installCardText" style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">
+        Installa <strong>Esercizi a Casa</strong> sulla schermata Home per aprirla a schermo intero come una vera app, anche senza internet.
+      </p>
+      <button type="button" class="btn btn-primary" id="btnInstallSettings">📲 Installa app</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Manuale d'uso dell'app</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">
+        Non conosci ancora tutte le funzioni? Apri la guida rapida per vedere passo dopo passo come usare l'app.
+      </p>
+      <button type="button" class="btn btn-info" id="btnOpenGuideSettings">❓ Apri manuale istruzioni</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Stampa scheda cartacea</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">
+        Stampa il programma settimanale con le illustrazioni per tenerlo vicino alla sedia.
+      </p>
+      <button type="button" class="btn btn-secondary" id="btnPrintFromSettings">🖨️ Stampa scheda settimanale</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Backup e ripristino dati (JSON)</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">
+        Tutti i dati (esercizi, spunte, passeggiate e diario) restano salvati localmente sul tuo dispositivo.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="btn btn-primary" id="btnExportJson">⬇ Esporta backup JSON</button>
+        <button type="button" class="btn btn-secondary" id="btnImportJson">⬆ Importa backup JSON</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Ripristino programma iniziale</h2>
+      <p style="margin:0 0 12px;font-size:0.9rem;color:var(--text-muted);">
+        Ripristina gli esercizi predefiniti e la scheda settimanale originale (4 giorni/settimana). Le personalizzazioni correnti verranno sostituite.
+      </p>
+      <button type="button" class="btn btn-danger" id="btnResetDefaults">Ripristina valori predefiniti</button>
+    </div>
+
+    <div class="card" style="font-size:0.86rem;color:var(--text-muted);">
+      <div class="row-between">
+        <div>
+          <strong>Esercizi a Casa</strong> — Versione 2.2.0 (PWA) · Programma da svolgere a casa (Principiante / Allenato) con sessione guidata, voce offline, modalità da seduto, diario benessere e link YouTube.
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCheckUpdate">🔄 Controlla aggiornamenti</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- AREA STAMPABILE -->
+<section id="printSheet" aria-hidden="true"></section>
+
+<!-- MODALE: MANUALE ISTRUZIONI UTENTE -->
+<div class="modal-backdrop" id="modalGuide" role="dialog" aria-modal="true" aria-labelledby="modalGuideTitle">
+  <div class="modal-box guided-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalGuideTitle">❓ Manuale d'uso — Esercizi a Casa</h3>
+      <button type="button" class="btn btn-secondary btn-icon" data-close-modal="modalGuide" aria-label="Chiudi manuale">✕</button>
+    </div>
+
+    <p style="margin:0 0 12px;font-size:0.94rem;color:var(--text-muted);">
+      Questa app ti aiuta a svolgere gli esercizi a casa in modo semplice e ordinato, senza attrezzi specifici (basta una sedia stabile senza rotelle e una parete). Funziona anche senza connessione internet.
+    </p>
+
+    <div class="guide-section">
+      <h4>1. Le 4 sezioni principali</h4>
+      <ul class="guide-list">
+        <li><strong>✅ Oggi:</strong> mostra gli esercizi previsti per la giornata. In alto puoi toccare qualsiasi giorno della settimana (<em>Lun–Dom</em>): il pallino grigio indica un giorno con esercizi, il pallino verde indica che è stato completato.</li>
+        <li><strong>📅 Scheda:</strong> mostra il programma di tutta la settimana. Tocca <strong>Modifica</strong> su un giorno per cambiare esercizi, cambiarne l'ordine o impostarlo come riposo. Qui trovi anche <strong>🖨️ Stampa scheda</strong>.</li>
+        <li><strong>📋 Esercizi:</strong> l'archivio completo. Puoi cercare un esercizio, filtrare per categoria, modificarlo o aggiungerne di nuovi con <strong>+ Nuovo esercizio</strong>.</li>
+        <li><strong>⚙️ Opzioni:</strong> qui scegli il livello (<em>Principiante / Allenato</em>), la dimensione dei caratteri, il suono del timer e il salvataggio di sicurezza (backup).</li>
+      </ul>
+    </div>
+
+    <div class="guide-section">
+      <h4>2. Come fare la routine del giorno</h4>
+      <ul class="guide-list">
+        <li><strong>▶ Avvia sessione guidata (consigliato):</strong> mostra un solo esercizio grande alla volta con figura, timer e pulsanti <em>Indietro</em> / <em>Fatto, prossimo</em>. Dentro la sessione guidata puoi anche attivare:
+          <ul>
+            <li><strong>🤖 Automatico:</strong> avanza da solo senza mani, annunciando ogni esercizio a voce, contando il tempo (con tasti <em>Pausa</em> e <em>+15s</em>) e lasciando 10 secondi di preparazione tra un esercizio e il successivo.</li>
+            <li><strong>🎤 Comandi vocali:</strong> resta al tuo ritmo e dì semplicemente <em>"Avanti"</em> o <em>"Fatto"</em> (oppure <em>"Indietro"</em>, <em>"Pausa"</em>, <em>"Ripeti"</em>) per procedere senza toccare lo schermo.</li>
+            <li>Su PC puoi anche premere la <strong>barra spaziatrice</strong> per passare all'esercizio successivo.</li>
+          </ul>
+        </li>
+        <li><strong>Spuntare un esercizio:</strong> tocca il quadrato bianco a sinistra del nome per segnarlo come completato (✓).</li>
+        <li><strong>🪑 Solo da seduto:</strong> nei giorni in cui ti senti più stanco, tocca questo pulsante per vedere solo gli esercizi eseguibili comodamente da seduto.</li>
+        <li><strong>🎯 Livello (Principiante / Allenato):</strong> adatta automaticamente serie, ripetizioni, tempi e pause con un tocco, senza perdere i tuoi progressi.</li>
+      </ul>
+    </div>
+
+    <div class="guide-section">
+      <h4>3. Strumenti utili su ogni esercizio</h4>
+      <ul class="guide-list">
+        <li><strong>🔍 Immagine:</strong> tocca la figura dell'esercizio per aprirla in formato grande.</li>
+        <li><strong>🔊 Ascolta:</strong> legge a voce alta istruzioni e note, comodo mentre sei in piedi (funziona anche offline).</li>
+        <li><strong>⏱️ Timer / ☕ Pausa:</strong> avvia il conto alla rovescia per gli esercizi a tempo o per la pausa tra le serie, con segnale sonoro alla fine.</li>
+        <li><strong>▶ Video:</strong> apre YouTube esattamente al minuto in cui viene mostrato quell'esercizio (richiede internet).</li>
+      </ul>
+    </div>
+
+    <div class="guide-section">
+      <h4>4. Giorni di riposo e Diario</h4>
+      <ul class="guide-list">
+        <li><strong>Riposo attivo:</strong> nei giorni senza esercizi puoi registrare la tua passeggiata toccando <strong>🚶 Segna passeggiata fatta</strong>.</li>
+        <li><strong>Com'è andata oggi?:</strong> in fondo alla routine puoi scegliere una faccina (<em>Leggero</em>, <em>Giusto sforzo</em>, <em>Faticoso</em>) e scrivere una breve nota.</li>
+      </ul>
+    </div>
+
+    <div class="guide-section">
+      <h4>5. Come cambiare giornate ed esercizi</h4>
+      <ul class="guide-list">
+        <li><strong>Cambiare giorni di attività o di riposo:</strong> apri <strong>📅 Scheda</strong>, tocca <strong>Modifica</strong> accanto al giorno che vuoi cambiare. Spunta <em>"Imposta come giorno di riposo attivo"</em> per renderlo un giorno di riposo (oppure togli la spunta per allenarti quel giorno).</li>
+        <li><strong>Scegliere quali esercizi fare e in che ordine:</strong> nella stessa schermata di modifica del giorno, spunta o deseleziona gli esercizi desiderati, usa le frecce <strong>↑</strong> e <strong>↓</strong> per spostarli su o giù e premi <strong>Salva giorno</strong>.</li>
+        <li><strong>Modificare, aggiungere o eliminare un esercizio:</strong> apri <strong>📋 Esercizi</strong>. Tocca <strong>Modifica</strong> per cambiare nome, serie/ripetizioni, timer, istruzioni o link YouTube; tocca <strong>+ Nuovo esercizio</strong> per crearne uno nuovo; tocca <strong>Elimina</strong> per rimuoverlo.</li>
+        <li><strong>Tornare al programma iniziale:</strong> se vuoi ricominciare da capo con gli esercizi originali, vai in <strong>⚙️ Opzioni → Ripristina valori predefiniti</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="guide-section" style="margin-bottom:0;">
+      <h4>6. Salvataggio dati e Backup</h4>
+      <ul class="guide-list">
+        <li>Tutti i dati restano salvati <strong>solo sul tuo dispositivo</strong>.</li>
+        <li>Se cambi telefono o computer, vai in <strong>⚙️ Opzioni → ⬇ Esporta backup JSON</strong> per salvare una copia, e poi usa <strong>⬆ Importa backup JSON</strong> sul nuovo dispositivo.</li>
+      </ul>
+    </div>
+
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary btn-block" data-close-modal="modalGuide">Ho capito, torna all'app</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE: SESSIONE GUIDATA (1 ESERCIZIO ALLA VOLTA) -->
+<div class="modal-backdrop" id="modalGuided" role="dialog" aria-modal="true" aria-labelledby="guidedTitle">
+  <div class="modal-box guided-box">
+    <div class="modal-head">
+      <div>
+        <div class="guided-step-meta" id="guidedStepMeta">Esercizio 1 di 10</div>
+        <h3 class="modal-title" id="guidedTitle">Titolo esercizio</h3>
+      </div>
+      <button type="button" class="btn btn-secondary btn-icon" id="btnCloseGuided" aria-label="Esci dalla sessione guidata">✕</button>
+    </div>
+
+    <div class="progress-track" style="margin-bottom:12px;">
+      <div class="progress-fill" id="guidedProgressFill"></div>
+    </div>
+
+    <div class="guided-handsfree-bar">
+      <button type="button" class="btn btn-secondary btn-sm" id="btnGuidedAuto" aria-pressed="false">🤖 Automatico: OFF</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnGuidedVoice" aria-pressed="false">🎤 Comandi vocali: OFF</button>
+    </div>
+    <div id="guidedVoiceStatus" class="voice-status" style="display:none;" aria-live="polite">
+      🎤 Microfono attivo: dì <strong>"Avanti"</strong> o <strong>"Fatto"</strong> per passare al prossimo (oppure "Pausa", "Indietro", "Ripeti").
+    </div>
+
+    <div class="preview-svg-box" id="guidedSvgBox"></div>
+    <div class="ex-meta" id="guidedMeta"></div>
+    <p class="ex-desc" id="guidedDesc" style="font-size:1rem;color:var(--text);"></p>
+    <p class="ex-note" id="guidedNote" style="display:none;"></p>
+
+    <div class="ex-actions" style="margin-top:12px;">
+      <button type="button" class="btn btn-info btn-sm" id="btnGuidedSpeak">🔊 Ascolta</button>
+      <button type="button" class="btn btn-warn btn-sm" id="btnGuidedRest45" style="display:none;">☕ Pausa 45s</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnGuidedExTimer" style="display:none;">⏱️ Timer esercizio</button>
+      <a id="guidedVideoBtn" class="btn btn-video btn-sm" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">▶ Video YouTube</a>
+    </div>
+
+    <!-- Mini timer integrato nella sessione guidata -->
+    <div id="guidedTimerWrap" class="guided-mini-timer" style="display:none;">
+      <div style="font-size:0.88rem;color:#a7f3d0;font-weight:600;" id="guidedTimerLabel">Pausa tra le serie</div>
+      <div class="guided-mini-display" id="guidedTimerDisplay">00:45</div>
+      <div class="timer-controls" style="margin-bottom:0;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnGTStart">▶ Avvia</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnGTPause" style="display:none;">⏸ Pausa</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnGTAdd15">+15s</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnGTReset">↺ Ripeti</button>
+      </div>
+    </div>
+
+    <div class="guided-nav-foot">
+      <button type="button" class="btn btn-secondary btn-lg" id="btnGuidedPrev">← Indietro</button>
+      <button type="button" class="btn btn-primary btn-lg" id="btnGuidedNext">✓ Fatto, prossimo →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE: GUIDA VISIVA INGRANDITA -->
+<div class="modal-backdrop" id="modalPreview" role="dialog" aria-modal="true" aria-labelledby="modalPreviewTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalPreviewTitle">Guida esercizio</h3>
+      <button type="button" class="btn btn-secondary btn-icon" data-close-modal="modalPreview" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="preview-svg-box" id="previewSvgBox"></div>
+    <div class="ex-meta" id="previewMeta"></div>
+    <p class="ex-desc" id="previewDesc" style="font-size:0.98rem;color:var(--text);"></p>
+    <p class="ex-note" id="previewNote" style="display:none;"></p>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-info" id="btnPreviewSpeak">🔊 Ascolta</button>
+      <a id="previewVideoBtn" class="btn btn-video" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">▶ Video YouTube</a>
+      <button type="button" class="btn btn-primary" data-close-modal="modalPreview">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODALE: AGGIUNGI / MODIFICA ESERCIZIO -->
+<div class="modal-backdrop" id="modalExercise" role="dialog" aria-modal="true" aria-labelledby="modalExerciseTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalExerciseTitle">Nuovo esercizio</h3>
+      <button type="button" class="btn btn-secondary btn-icon" data-close-modal="modalExercise" aria-label="Chiudi">✕</button>
+    </div>
+    <form id="formExercise" novalidate>
+      <input type="hidden" id="exId">
+      <div class="form-group">
+        <label class="form-label" for="exName">Nome esercizio *</label>
+        <input type="text" id="exName" class="input" maxlength="90" required placeholder="Es. Alzata dalla sedia">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="exCategory">Categoria *</label>
+        <select id="exCategory" class="select"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="exTarget">Serie / Ripetizioni o durata *</label>
+        <input type="text" id="exTarget" class="input" maxlength="80" required placeholder="Es. 2 serie × 10 ripetizioni oppure 20 secondi">
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;">
+          <input type="checkbox" id="exSeated" style="width:22px;height:22px;accent-color:var(--primary);">
+          Eseguibile anche da seduto (modalità giornata stanca)
+        </label>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="exSeconds">Timer automatico (secondi, opzionale)</label>
+        <input type="number" id="exSeconds" class="input" min="0" max="1800" step="5" placeholder="Es. 20 oppure 180 (0 = nessuno)">
+        <span class="form-hint">Se maggiore di 0, comparirà il pulsante rapido del timer accanto all'esercizio.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="exVideoUrl">Link video YouTube (opzionale)</label>
+        <input type="url" id="exVideoUrl" class="input" maxlength="300" placeholder="Es. https://www.youtube.com/watch?v=t1nrVkPM0pg&t=146s">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="exDesc">Istruzioni di esecuzione</label>
+        <textarea id="exDesc" class="textarea" maxlength="450" placeholder="Breve descrizione di come eseguire il movimento in sicurezza"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="exNote">Note personali / precauzioni (opzionale)</label>
+        <input type="text" id="exNote" class="input" maxlength="220" placeholder="Es. Tenere la mano vicina allo schienale">
+      </div>
+      <div id="exFormError" class="form-error" role="alert"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close-modal="modalExercise">Annulla</button>
+        <button type="submit" class="btn btn-primary">Salva esercizio</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODALE: MODIFICA GIORNO SCHEDA -->
+<div class="modal-backdrop" id="modalDay" role="dialog" aria-modal="true" aria-labelledby="modalDayTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalDayTitle">Modifica giorno</h3>
+      <button type="button" class="btn btn-secondary btn-icon" data-close-modal="modalDay" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;">
+        <input type="checkbox" id="dayIsRest" style="width:24px;height:24px;accent-color:var(--primary);">
+        Imposta come giorno di riposo attivo
+      </label>
+    </div>
+    <div id="dayExercisesPickerWrap">
+      <p style="margin:0 0 10px;font-size:0.88rem;color:var(--text-muted);">
+        Seleziona gli esercizi previsti per questo giorno e usa le frecce per cambiarne l'ordine.
+      </p>
+      <div id="dayExercisesPicker"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-close-modal="modalDay">Annulla</button>
+      <button type="button" class="btn btn-primary" id="btnSaveDay">Salva giorno</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'esercizi_casa_state_v5';
+  var APP_VERSION = '2.2.0';
+  var YT_BASE = 'https://www.youtube.com/watch?v=t1nrVkPM0pg&t=';
+
+  var CATEGORIES = ['Defaticamento', 'Equilibrio', 'Forza', 'Riscaldamento'];
+
+  var DAYS = [
+    { key: 'lun', label: 'Lunedì', short: 'Lun' },
+    { key: 'mar', label: 'Martedì', short: 'Mar' },
+    { key: 'mer', label: 'Mercoledì', short: 'Mer' },
+    { key: 'gio', label: 'Giovedì', short: 'Gio' },
+    { key: 'ven', label: 'Venerdì', short: 'Ven' },
+    { key: 'sab', label: 'Sabato', short: 'Sab' },
+    { key: 'dom', label: 'Domenica', short: 'Dom' }
+  ];
+
+  var MOOD_LABELS = {
+    leggero: '😊 Leggero',
+    giusto: '👍 Giusto sforzo',
+    faticoso: '😓 Faticoso'
+  };
+
+  // Illustrazioni SVG vettoriali offline
+  function getExerciseSvg(id) {
+    var wrapStart = '<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">' +
+      '<defs><marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">' +
+      '<path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker></defs>' +
+      '<line x1="8" y1="90" x2="112" y2="90" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>';
+    var wrapEnd = '</svg>';
+
+    var body = '';
+    switch (id) {
+      case 'ex_marcia':
+        body =
+          '<circle cx="58" cy="18" r="8" fill="#1b5e4b"/>' +
+          '<line x1="58" y1="26" x2="58" y2="54" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M58 32 L44 45 M58 32 L74 42" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M58 54 L52 88 M58 54 L74 62 L74 78" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M84 74 L84 56" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>' +
+          '<path d="M36 46 L36 32" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_collo':
+        body =
+          '<path d="M38 88 L38 56 Q60 48 82 56 L82 88" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="60" y1="51" x2="64" y2="41" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="67" cy="30" r="11" fill="#1b5e4b"/>' +
+          '<path d="M46 26 Q60 12 78 24" stroke="#d97706" stroke-width="2.5" fill="none" marker-start="url(#arr)" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_spalle':
+        body =
+          '<circle cx="60" cy="22" r="9" fill="#1b5e4b"/>' +
+          '<path d="M42 42 Q60 34 78 42 L76 86 L44 86 Z" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5"/>' +
+          '<circle cx="40" cy="44" r="4" fill="#1b5e4b"/><circle cx="80" cy="44" r="4" fill="#1b5e4b"/>' +
+          '<path d="M28 48 A 12 12 0 1 1 38 32" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>' +
+          '<path d="M92 48 A 12 12 0 1 0 82 32" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_mani':
+        body =
+          '<path d="M48 84 L48 56 Q48 48 56 48 L66 48 Q74 48 74 56 L74 84" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="48" y1="58" x2="34" y2="44" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="53" y1="49" x2="48" y2="26" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="61" y1="48" x2="61" y2="22" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="69" y1="49" x2="74" y2="26" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="74" y1="54" x2="86" y2="38" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M28 32 Q60 8 92 32" stroke="#d97706" stroke-width="2.5" fill="none" marker-start="url(#arr)" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_caviglie':
+        body =
+          '<path d="M26 36 L26 88 M26 62 L52 62 L52 88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="38" cy="22" r="7" fill="#1b5e4b"/>' +
+          '<path d="M38 29 L38 58 L64 58 L78 78" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<line x1="78" y1="78" x2="90" y2="75" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M88 64 A 11 11 0 1 1 82 86" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_sedia':
+        body =
+          '<path d="M24 34 L24 88 M24 62 L52 62 L52 88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="62" cy="22" r="8" fill="#1b5e4b"/>' +
+          '<path d="M62 30 L52 54 L72 60 L72 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M58 38 L72 44" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M88 68 L88 26" stroke="#d97706" stroke-width="3" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_braccioli':
+        body =
+          '<path d="M26 36 L26 88 M26 64 L58 64 L58 88 M26 52 L54 52" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="46" cy="20" r="8" fill="#1b5e4b"/>' +
+          '<path d="M46 28 L46 54 L72 58 L72 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<line x1="46" y1="34" x2="50" y2="52" stroke="#2e7d62" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M84 56 L84 26" stroke="#d97706" stroke-width="3" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_muro':
+        body =
+          '<rect x="94" y="10" width="10" height="80" rx="2" fill="#cbd5e1"/>' +
+          '<circle cx="52" cy="24" r="8" fill="#1b5e4b"/>' +
+          '<line x1="56" y1="31" x2="36" y2="88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M52 38 L74 44 L94 38" stroke="#1b5e4b" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M64 26 L82 26" stroke="#d97706" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_tirata_w':
+        body =
+          '<circle cx="60" cy="20" r="9" fill="#1b5e4b"/>' +
+          '<path d="M46 36 L74 36 L72 86 L48 86 Z" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5"/>' +
+          '<path d="M46 40 L26 52 L24 30 M74 40 L94 52 L96 30" stroke="#1b5e4b" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M24 64 L40 56" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>' +
+          '<path d="M96 64 L80 56" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_polpacci':
+        body =
+          '<path d="M28 42 L28 88 M28 62 L44 62 L44 88" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="66" cy="18" r="8" fill="#1b5e4b"/>' +
+          '<path d="M66 26 L66 56 L66 82 L74 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M66 36 L30 44" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M88 82 L88 58" stroke="#d97706" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_aperture':
+        body =
+          '<path d="M22 46 L42 46 M22 46 L22 88 M42 46 L42 88" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="64" cy="18" r="8" fill="#1b5e4b"/>' +
+          '<line x1="64" y1="26" x2="64" y2="54" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M64 34 L36 46" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="64" y1="54" x2="62" y2="88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="64" y1="54" x2="90" y2="76" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M82 82 Q96 76 98 62" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_estensione_anca':
+        body =
+          '<path d="M82 42 L82 88 M82 62 L98 62 L98 88" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="58" cy="18" r="8" fill="#1b5e4b"/>' +
+          '<line x1="58" y1="26" x2="58" y2="54" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M58 36 L82 44" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="58" y1="54" x2="60" y2="88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="58" y1="54" x2="32" y2="78" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M44 82 L26 70" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_core_seduto':
+        body =
+          '<path d="M24 34 L24 88 M24 62 L54 62 L54 88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="48" cy="20" r="7.5" fill="#1b5e4b"/>' +
+          '<path d="M48 28 L48 58 L70 58 L70 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M48 58 L68 48 L78 66" stroke="#2e7d62" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M48 36 L74 34" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M84 62 L84 44" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_cerniera_anca':
+        body =
+          '<circle cx="76" cy="24" r="8" fill="#1b5e4b"/>' +
+          '<line x1="72" y1="30" x2="48" y2="54" stroke="#1b5e4b" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<path d="M48 54 L56 72 L52 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M62 42 L52 52" stroke="#2e7d62" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M44 26 Q66 16 86 32" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_gamba_sola':
+        body =
+          '<path d="M24 44 L24 88 M24 62 L40 62 L40 88" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="64" cy="18" r="8" fill="#1b5e4b"/>' +
+          '<line x1="64" y1="26" x2="64" y2="54" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M64 36 L26 44" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="64" y1="54" x2="64" y2="88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M64 54 L78 66 L74 78" stroke="#2e7d62" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M88 78 L88 60" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_tacco_punta':
+        body =
+          '<line x1="20" y1="88" x2="100" y2="88" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5,4"/>' +
+          '<circle cx="56" cy="18" r="8" fill="#1b5e4b"/>' +
+          '<line x1="56" y1="26" x2="56" y2="54" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M56 36 L38 44 M56 36 L74 44" stroke="#1b5e4b" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M56 54 L48 86 L58 86 M56 54 L66 86 L78 86" stroke="#1b5e4b" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M84 78 L100 78" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_torsione':
+        body =
+          '<path d="M36 62 L84 62 M40 62 L40 88 M80 62 L80 88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="60" cy="20" r="8.5" fill="#1b5e4b"/>' +
+          '<path d="M48 34 L72 34 L70 60 L50 60 Z" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5"/>' +
+          '<path d="M50 60 L48 88 M70 60 L72 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M32 42 Q60 32 88 42" stroke="#d97706" stroke-width="2.5" fill="none" marker-start="url(#arr)" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_petto':
+        body =
+          '<circle cx="60" cy="20" r="9" fill="#1b5e4b"/>' +
+          '<path d="M46 36 L74 36 L72 86 L48 86 Z" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5"/>' +
+          '<path d="M46 42 L20 42 M74 42 L100 42" stroke="#1b5e4b" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M34 30 L18 34" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>' +
+          '<path d="M86 30 L102 34" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_stretch_polpacci':
+        body =
+          '<rect x="94" y="10" width="10" height="80" rx="2" fill="#cbd5e1"/>' +
+          '<circle cx="64" cy="22" r="8" fill="#1b5e4b"/>' +
+          '<line x1="62" y1="30" x2="54" y2="54" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M62 36 L94 36" stroke="#1b5e4b" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M54 54 L70 68 L68 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<line x1="54" y1="54" x2="28" y2="88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M36 74 L24 84" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_mob_femorali':
+        body =
+          '<path d="M22 34 L22 88 M22 62 L52 62 L52 88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="40" cy="20" r="7.5" fill="#1b5e4b"/>' +
+          '<path d="M40 28 L40 58 L60 58 L60 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+          '<line x1="40" y1="58" x2="94" y2="58" stroke="#2e7d62" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M76 76 Q92 72 96 62" stroke="#d97706" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>';
+        break;
+
+      case 'ex_respiro':
+        body =
+          '<circle cx="60" cy="22" r="9" fill="#1b5e4b"/>' +
+          '<path d="M44 40 Q60 34 76 40 L74 86 L46 86 Z" fill="#e2f1eb" stroke="#1b5e4b" stroke-width="3.5"/>' +
+          '<path d="M24 54 Q32 48 40 54 M24 66 Q32 60 40 66" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+          '<path d="M80 54 Q88 48 96 54 M80 66 Q88 60 96 66" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+        break;
+
+      default:
+        body =
+          '<circle cx="60" cy="20" r="9" fill="#1b5e4b"/>' +
+          '<line x1="60" y1="29" x2="60" y2="58" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 42 L60 36 L80 42" stroke="#1b5e4b" stroke-width="4.5" stroke-linecap="round" fill="none"/>' +
+          '<path d="M60 58 L46 88 M60 58 L74 88" stroke="#1b5e4b" stroke-width="5" stroke-linecap="round"/>';
+        break;
+    }
+    return wrapStart + body + wrapEnd;
+  }
+
+  function getDefaultExercises() {
+    return [
+      {
+        id: 'ex_marcia',
+        name: 'Marcia sul posto',
+        category: 'Riscaldamento',
+        target: '2–3 minuti a ritmo moderato',
+        seconds: 180,
+        targetAdvanced: '4 minuti a ritmo vivace',
+        secondsAdvanced: 240,
+        seated: false,
+        videoUrl: '',
+        desc: 'Cammina sul posto muovendo dolcemente anche le braccia per preparare cuore, polmoni e articolazioni.',
+        note: 'Tieni una mano vicina allo schienale di una sedia se serve stabilità.'
+      },
+      {
+        id: 'ex_collo',
+        name: 'Inclinazione laterale dolce del collo',
+        category: 'Riscaldamento',
+        target: '8 ripetizioni lente per lato',
+        seconds: 0,
+        targetAdvanced: '10–12 ripetizioni lente per lato',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '291s',
+        desc: 'Seduto o in piedi con spalle rilassate, porta dolcemente l\'orecchio verso la spalla destra, poi verso la sinistra, mantenendo lo sguardo dritto davanti a te senza ruotare la testa.',
+        note: 'Movimento lento e dinamico, senza forzare; più sicuro contro le vertigini rispetto al piegamento avanti/indietro.'
+      },
+      {
+        id: 'ex_spalle',
+        name: 'Circonduzioni delle spalle',
+        category: 'Riscaldamento',
+        target: '8 indietro + 8 in avanti',
+        seconds: 0,
+        targetAdvanced: '12 indietro + 12 in avanti',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: '',
+        desc: 'In piedi o seduto, fai ruotare lentamente le spalle disegnando cerchi ampi ma senza sforzo.',
+        note: ''
+      },
+      {
+        id: 'ex_mani',
+        name: 'Mobilità mani, dita e polsi',
+        category: 'Riscaldamento',
+        target: '8 apri-chiudi + 1 giro pinza dita',
+        seconds: 0,
+        targetAdvanced: '12 apri-chiudi + 2 giri pinza dita',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: '',
+        desc: 'Apri bene le dita a ventaglio e chiudile a pugno morbido. Poi tocca a turno la punta di ogni dito con il pollice e fai 5 piccoli cerchi con i polsi.',
+        note: 'Ottimo contro la rigidità delle dita e per mantenere forza di presa nella vita quotidiana.'
+      },
+      {
+        id: 'ex_caviglie',
+        name: 'Mobilità delle caviglie',
+        category: 'Riscaldamento',
+        target: '8 punte su/giù + 8 cerchi per lato',
+        seconds: 0,
+        targetAdvanced: '12 punte su/giù + 12 cerchi per lato',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '26s',
+        desc: 'Seduto sul bordo della sedia con i talloni appoggiati, solleva e abbassa le punte, poi disegna cerchi ampi con i piedi.',
+        note: ''
+      },
+      {
+        id: 'ex_sedia',
+        name: 'Alzata dalla sedia (Sit-to-Stand)',
+        category: 'Forza',
+        target: '2 serie × 6–8 rip. (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 10–12 rip. (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: YT_BASE + '146s',
+        desc: 'Siediti vicino al bordo di una sedia robusta, piedi ben piantati a terra, braccia incrociate sul petto. Alzati spingendo sui talloni e risiediti controllando lentamente la discesa.',
+        note: 'Usa una sedia senza rotelle appoggiata al muro. Espira mentre ti alzi.'
+      },
+      {
+        id: 'ex_braccioli',
+        name: 'Spinta sui braccioli della sedia',
+        category: 'Forza',
+        target: '2 serie × 6–8 rip. (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 10–12 rip. (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '209s',
+        desc: 'Seduto su una sedia robusta con braccioli, appoggia bene le mani e spingi verso il basso stendendo le braccia per alleggerire o sollevare leggermente il bacino, poi ridiscendi piano.',
+        note: 'Ottima alternativa da seduto per rinforzare braccia e tricipiti.'
+      },
+      {
+        id: 'ex_muro',
+        name: 'Piegamenti al muro (Wall Push-ups)',
+        category: 'Forza',
+        target: '2 serie × 8 rip. (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12–15 rip. (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: YT_BASE + '2219s',
+        desc: 'In piedi di fronte a una parete a circa un braccio di distanza, palmi sul muro all\'altezza delle spalle. Piega i gomiti avvicinando il petto e spingi indietro.',
+        note: 'Utile anche per rinforzare le ossa dei polsi. Schiena dritta ed espira mentre spingi.'
+      },
+      {
+        id: 'ex_tirata_w',
+        name: 'Tirata scapolare a "W" (Schiena)',
+        category: 'Forza',
+        target: '2 serie × 8–10 rip. (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12–15 rip. (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '2367s',
+        desc: 'Seduto o in piedi con schiena dritta, porta le braccia avanti all\'altezza delle spalle (a mani libere o tenendo una sciarpa/asciugamano teso). Tira indietro gomiti e spalle avvicinando le scapole, tieni 2 secondi e rilascia piano.',
+        note: 'Apri il petto senza alzare le spalle verso le orecchie; espira mentre tiri indietro.'
+      },
+      {
+        id: 'ex_polpacci',
+        name: 'Punte e talloni alternati',
+        category: 'Forza',
+        target: '2 serie × 8–10 rip. (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12–15 rip. (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: YT_BASE + '960s',
+        desc: 'In piedi dietro lo schienale della sedia con le mani appoggiate, sollevati lentamente sulle punte dei piedi (polpacci), poi scendi e solleva le punte restando sui talloni (tibiali).',
+        note: 'Rinforza polpacci e caviglie e aiuta a sollevare bene il piede nel cammino evitando inciampi.'
+      },
+      {
+        id: 'ex_aperture',
+        name: 'Aperture laterali delle gambe',
+        category: 'Forza',
+        target: '2 serie × 8 per gamba (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12 per gamba (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: YT_BASE + '1005s',
+        desc: 'Con le mani sullo schienale della sedia, sposta lentamente una gamba di lato tenendo il busto ben dritto e la gamba allineata lungo l\'asse del corpo (senza portarla in avanti).',
+        note: 'Tenere la gamba in linea con il corpo permette di attivare davvero il medio gluteo.'
+      },
+      {
+        id: 'ex_estensione_anca',
+        name: 'Estensione posteriore della gamba',
+        category: 'Forza',
+        target: '2 serie × 8 per gamba (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12 per gamba (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: YT_BASE + '1133s',
+        desc: 'In piedi dietro lo schienale della sedia con il busto dritto, porta lentamente una gamba tesa leggermente indietro contraendo il gluteo, poi riportala a terra.',
+        note: 'Evita di inarcare la zona lombare: il movimento è piccolo e controllato.'
+      },
+      {
+        id: 'ex_core_seduto',
+        name: 'Marcia da seduto con braccio opposto (Core)',
+        category: 'Forza',
+        target: '2 serie × 8 per lato (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12–15 per lato (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '788s',
+        desc: 'Seduto senza appoggiare la schiena allo schienale, solleva un ginocchio portando avanti contemporaneamente il braccio opposto, poi alterna con ritmo fluido.',
+        note: 'Ottimo per psoas, addome e coordinazione. Mantieni la schiena dritta.'
+      },
+      {
+        id: 'ex_cerniera_anca',
+        name: 'Cerniera dell\'anca (Schiena dritta)',
+        category: 'Forza',
+        target: '2 serie × 8 rip. (pausa 60s)',
+        seconds: 0,
+        targetAdvanced: '3 serie × 12 rip. (pausa 45s)',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: YT_BASE + '1998s',
+        desc: 'In piedi con mani sui fianchi e ginocchia leggermente piegate, inclinati leggermente in avanti piegandoti dalle anche mantenendo la schiena perfettamente dritta, poi risali.',
+        note: 'Insegna a piegarsi nella vita quotidiana senza curvare e sovraccaricare la colonna.'
+      },
+      {
+        id: 'ex_gamba_sola',
+        name: 'In piedi su una gamba sola',
+        category: 'Equilibrio',
+        target: '2 volte × 10–15 sec per lato',
+        seconds: 15,
+        targetAdvanced: '3 volte × 20–30 sec per lato',
+        secondsAdvanced: 25,
+        seated: false,
+        videoUrl: YT_BASE + '1828s',
+        desc: 'Vicino allo schienale della sedia o a un muro, sposta leggermente il peso e l\'anca verso la gamba che appoggia, poi solleva l\'altro piede da terra mantenendo l\'equilibrio.',
+        note: 'Fissa un punto fermo davanti a te. Inizia tenendoti con due mani, poi una sola, infine sfiorando l\'appoggio.'
+      },
+      {
+        id: 'ex_tacco_punta',
+        name: 'Camminata tacco-punta',
+        category: 'Equilibrio',
+        target: '8 passi andata e ritorno',
+        seconds: 0,
+        targetAdvanced: '12–15 passi andata e ritorno',
+        secondsAdvanced: 0,
+        seated: false,
+        videoUrl: '',
+        desc: 'Cammina lentamente mettendo il tallone di un piede subito davanti alla punta dell\'altro come su una linea retta.',
+        note: 'Fallo lungo un corridoio tenendo una mano vicina alla parete.'
+      },
+      {
+        id: 'ex_torsione',
+        name: 'Torsione dolce della schiena da seduto',
+        category: 'Defaticamento',
+        target: '15–20 secondi per lato (leggero)',
+        seconds: 20,
+        targetAdvanced: '25–30 secondi per lato (leggero)',
+        secondsAdvanced: 25,
+        seated: true,
+        videoUrl: '',
+        desc: 'Seduto con la schiena dritta e i piedi ben appoggiati a terra, ruota dolcemente il busto verso destra appoggiando la mano sinistra sul ginocchio destro. Mantieni respirando piano, poi ripeti dall\'altro lato.',
+        note: 'Movimento lento e leggero, senza mai forzare; protegge la colonna ed evita capogiri.'
+      },
+      {
+        id: 'ex_petto',
+        name: 'Aperture dinamiche del petto',
+        category: 'Defaticamento',
+        target: '8 aperture lente',
+        seconds: 0,
+        targetAdvanced: '12 aperture lente',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '2318s',
+        desc: 'In piedi o seduto con gomiti davanti alle spalle, apri dolcemente le braccia verso l\'esterno allargando il petto e poi richiudi lentamente.',
+        note: 'Mobilità dolce senza forzare: aiuta a sciogliere la rigidità di pettorali e spalle.'
+      },
+      {
+        id: 'ex_stretch_polpacci',
+        name: 'Allungamento dolce polpacci al muro',
+        category: 'Defaticamento',
+        target: '20 secondi per lato (leggero)',
+        seconds: 20,
+        targetAdvanced: '30 secondi per lato (leggero)',
+        secondsAdvanced: 30,
+        seated: false,
+        videoUrl: '',
+        desc: 'Con le mani appoggiate al muro, fai un passo indietro con una gamba tenendola tesa e con il tallone ben aderente a terra, piegando leggermente il ginocchio davanti.',
+        note: 'Tieni una tensione molto lieve, senza mai arrivare al dolore.'
+      },
+      {
+        id: 'ex_mob_femorali',
+        name: 'Estensione alternata gamba da seduto',
+        category: 'Defaticamento',
+        target: '8 ripetizioni lente per gamba',
+        seconds: 0,
+        targetAdvanced: '12 ripetizioni lente per gamba',
+        secondsAdvanced: 0,
+        seated: true,
+        videoUrl: YT_BASE + '1529s',
+        desc: 'Seduto sulla sedia con la schiena ben dritta, distendi lentamente una gamba in avanti fin dove arrivi con comodità, poi riappoggiala e ripeti con l\'altra.',
+        note: 'Mobilità attiva per la parte posteriore della coscia (ischiocrurali), più sicura dello stretching statico forzato.'
+      },
+      {
+        id: 'ex_respiro',
+        name: 'Respirazione profonda',
+        category: 'Defaticamento',
+        target: '5 respiri lenti (circa 1 minuto)',
+        seconds: 60,
+        targetAdvanced: '6–8 respiri lenti (circa 90 sec)',
+        secondsAdvanced: 90,
+        seated: true,
+        videoUrl: '',
+        desc: 'Inspira lentamente dal naso gonfiando la pancia, poi espira dolcemente dalla bocca rilassando le spalle.',
+        note: ''
+      }
+    ];
+  }
+
+  function getDefaultSchedule() {
+    var full = [
+      'ex_marcia', 'ex_collo', 'ex_spalle', 'ex_mani', 'ex_caviglie',
+      'ex_sedia', 'ex_muro', 'ex_tirata_w', 'ex_polpacci', 'ex_aperture', 'ex_estensione_anca',
+      'ex_gamba_sola', 'ex_tacco_punta',
+      'ex_torsione', 'ex_petto', 'ex_stretch_polpacci', 'ex_mob_femorali', 'ex_respiro'
+    ];
+    var light = [
+      'ex_marcia', 'ex_collo', 'ex_spalle', 'ex_mani', 'ex_caviglie',
+      'ex_core_seduto', 'ex_cerniera_anca',
+      'ex_gamba_sola', 'ex_tacco_punta',
+      'ex_torsione', 'ex_petto', 'ex_stretch_polpacci', 'ex_mob_femorali', 'ex_respiro'
+    ];
+    return {
+      lun: { rest: false, items: full.slice() },
+      mar: { rest: true, items: [] },
+      mer: { rest: false, items: full.slice() },
+      gio: { rest: true, items: [] },
+      ven: { rest: false, items: full.slice() },
+      sab: { rest: false, items: light.slice() },
+      dom: { rest: true, items: [] }
+    };
+  }
+
+  function getDefaultState() {
+    return {
+      version: APP_VERSION,
+      exercises: getDefaultExercises(),
+      schedule: getDefaultSchedule(),
+      checksByDate: {},
+      walksByDate: {},
+      feedbackByDate: {},
+      settings: {
+        level: 'principiante',
+        fontSize: 'normal',
+        sound: true
+      }
+    };
+  }
+
+  // Level-aware exercise helpers
+  function isAdvancedLevel() {
+    return state && state.settings && state.settings.level === 'allenato';
+  }
+  function getExTarget(ex) {
+    if (!ex) return '';
+    return isAdvancedLevel() && ex.targetAdvanced ? ex.targetAdvanced : (ex.target || '');
+  }
+  function getExSeconds(ex) {
+    if (!ex) return 0;
+    if (isAdvancedLevel() && typeof ex.secondsAdvanced === 'number') return ex.secondsAdvanced;
+    return ex.seconds || 0;
+  }
+  function getRestSeconds() {
+    return isAdvancedLevel() ? 45 : 60;
+  }
+  function getWalkRangeText() {
+    return isAdvancedLevel() ? '30–40 min' : '20–30 min';
+  }
+
+  // Utilities
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isSafeHttpUrl(url) {
+    if (!url) return false;
+    return /^https?:\/\//i.test(String(url).trim());
+  }
+
+  function safeParse(raw) {
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return getDefaultState();
+      var parsed = safeParse(raw);
+      if (!parsed || !Array.isArray(parsed.exercises) || !parsed.schedule) {
+        return getDefaultState();
+      }
+      if (!parsed.checksByDate || typeof parsed.checksByDate !== 'object') parsed.checksByDate = {};
+      if (!parsed.walksByDate || typeof parsed.walksByDate !== 'object') parsed.walksByDate = {};
+      if (!parsed.feedbackByDate || typeof parsed.feedbackByDate !== 'object') parsed.feedbackByDate = {};
+      if (!parsed.settings || typeof parsed.settings !== 'object') parsed.settings = { level: 'principiante', fontSize: 'normal', sound: true };
+      if (!parsed.settings.level) parsed.settings.level = 'principiante';
+      return parsed;
+    } catch (e) {
+      return getDefaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      showToast('Attenzione: impossibile salvare in memoria locale.');
+    }
+  }
+
+  function getTodayDayIndex() {
+    var d = new Date().getDay();
+    return d === 0 ? 6 : d - 1;
+  }
+
+  function getDateKeyForWeekDay(dayIndex) {
+    var now = new Date();
+    var todayIdx = getTodayDayIndex();
+    var diff = dayIndex - todayIdx;
+    var target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+    var y = target.getFullYear();
+    var m = String(target.getMonth() + 1).padStart(2, '0');
+    var day = String(target.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function formatItalianDate(dateObj) {
+    var mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+    var giorni = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+    return giorni[dateObj.getDay()] + ' ' + dateObj.getDate() + ' ' + mesi[dateObj.getMonth()] + ' ' + dateObj.getFullYear();
+  }
+
+  function formatMMSS(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function findExercise(id) {
+    for (var i = 0; i < state.exercises.length; i++) {
+      if (state.exercises[i].id === id) return state.exercises[i];
+    }
+    return null;
+  }
+
+  // Toast
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('show');
+    }, 2600);
+  }
+
+  // Audio beep via Web Audio API (offline)
+  function playBeep() {
+    if (!state.settings.sound) return;
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      var ctx = new AudioCtx();
+      var tones = [660, 880];
+      tones.forEach(function (freq, idx) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.22 + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.22);
+        osc.stop(ctx.currentTime + idx * 0.22 + 0.21);
+      });
+    } catch (e) {}
+  }
+
+  // Voice synthesis (100% offline browser API)
+  var speakingId = null;
+  function stopSpeech() {
+    speakingId = null;
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    var btns = document.querySelectorAll('[data-speak-ex], #btnGuidedSpeak, #btnPreviewSpeak');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].textContent = '🔊 Ascolta';
+    }
+  }
+
+  function speakExercise(ex, triggerBtn) {
+    if (!('speechSynthesis' in window)) {
+      showToast('La sintesi vocale non è supportata da questo browser.');
+      return;
+    }
+    var wasSame = speakingId === ex.id && window.speechSynthesis.speaking;
+    stopSpeech();
+    if (wasSame) return;
+
+    var text = ex.name + '. ' + getExTarget(ex) + '. ' + (ex.desc || '') + (ex.note ? ' Attenzione: ' + ex.note : '');
+    var utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'it-IT';
+    utter.rate = 0.92;
+    speakingId = ex.id;
+    if (triggerBtn) triggerBtn.textContent = '⏹ Ferma voce';
+    utter.onend = function () { stopSpeech(); };
+    utter.onerror = function () { stopSpeech(); };
+    try {
+      window.speechSynthesis.speak(utter);
+    } catch (e) {
+      stopSpeech();
+    }
+  }
+
+  // App runtime state
+  var state = loadState();
+  var activeView = 'oggi';
+  var selectedDayIndex = getTodayDayIndex();
+  var seatedOnlyMode = false;
+  var editingDayKey = null;
+  var editingDayOrder = [];
+  var previewExerciseId = null;
+
+  // Main Timer state
+  var timerInitialSec = 30;
+  var timerRemainingSec = 30;
+  var timerInterval = null;
+  var timerRunning = false;
+
+  // Guided Session state
+  var guidedItems = [];
+  var guidedIndex = 0;
+  var gTimerInitial = 45;
+  var gTimerRemaining = 45;
+  var gTimerInterval = null;
+  var gTimerRunning = false;
+  var guidedAutoMode = false;
+  var guidedInTransition = false;
+  var voiceCmdActive = false;
+  var voiceRecognition = null;
+
+  function applySettings() {
+    document.documentElement.setAttribute('data-font', state.settings.fontSize || 'normal');
+    document.getElementById('optLevel').value = state.settings.level || 'principiante';
+    document.getElementById('optFontSize').value = state.settings.fontSize || 'normal';
+    document.getElementById('optSound').checked = state.settings.sound !== false;
+  }
+
+  function switchView(viewName, pushHistory) {
+    if (['oggi', 'scheda', 'esercizi', 'impostazioni'].indexOf(viewName) === -1) {
+      viewName = 'oggi';
+    }
+    stopSpeech();
+    activeView = viewName;
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) {
+      views[i].classList.toggle('active', views[i].id === 'view-' + viewName);
+    }
+    var navBtns = document.querySelectorAll('.nav-btn');
+    for (var j = 0; j < navBtns.length; j++) {
+      navBtns[j].classList.toggle('active', navBtns[j].getAttribute('data-view') === viewName);
+    }
+    if (pushHistory && window.history && window.history.pushState) {
+      try { window.history.pushState({ view: viewName }, '', '#' + viewName); } catch (e) {}
+    }
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  // Main Timer logic
+  function updateTimerUI() {
+    var disp = document.getElementById('timerDisplay');
+    disp.textContent = formatMMSS(timerRemainingSec);
+    disp.classList.toggle('finished', timerRemainingSec === 0 && !timerRunning);
+    document.getElementById('btnTimerStart').style.display = timerRunning ? 'none' : 'inline-flex';
+    document.getElementById('btnTimerPause').style.display = timerRunning ? 'inline-flex' : 'none';
+  }
+
+  function stopTimerInterval() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timerRunning = false;
+  }
+
+  function openTimer(seconds, label, autoStart) {
+    stopTimerInterval();
+    timerInitialSec = seconds > 0 ? seconds : 30;
+    timerRemainingSec = timerInitialSec;
+    document.getElementById('timerTitle').textContent = label || 'Timer libero';
+    document.getElementById('timerPanel').style.display = 'block';
+    updateTimerUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (autoStart) startTimer();
+  }
+
+  function startTimer() {
+    if (timerRunning) return;
+    if (timerRemainingSec <= 0) timerRemainingSec = timerInitialSec;
+    timerRunning = true;
+    updateTimerUI();
+    timerInterval = setInterval(function () {
+      timerRemainingSec--;
+      if (timerRemainingSec <= 0) {
+        timerRemainingSec = 0;
+        stopTimerInterval();
+        updateTimerUI();
+        playBeep();
+        showToast('Tempo scaduto!');
+      } else {
+        updateTimerUI();
+      }
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    stopTimerInterval();
+    updateTimerUI();
+  }
+
+  function resetTimer() {
+    stopTimerInterval();
+    timerRemainingSec = timerInitialSec;
+    updateTimerUI();
+  }
+
+  // Day completion helper
+  function getDayCompletion(dayIndex, respectSeated) {
+    var dayObj = DAYS[dayIndex];
+    var plan = state.schedule[dayObj.key] || { rest: true, items: [] };
+    var dateKey = getDateKeyForWeekDay(dayIndex);
+    var checks = state.checksByDate[dateKey] || {};
+    var validItems = plan.rest ? [] : plan.items.filter(function (id) {
+      var ex = findExercise(id);
+      if (!ex) return false;
+      if (respectSeated && seatedOnlyMode && !ex.seated) return false;
+      return true;
+    });
+    var doneCount = 0;
+    for (var i = 0; i < validItems.length; i++) {
+      if (checks[validItems[i]]) doneCount++;
+    }
+    return {
+      rest: !!plan.rest,
+      walkDone: !!state.walksByDate[dateKey],
+      items: validItems,
+      done: doneCount,
+      total: validItems.length,
+      dateKey: dateKey
+    };
+  }
+
+  function renderOggi() {
+    var todayIdx = getTodayDayIndex();
+    var stripEl = document.getElementById('dayStrip');
+    var stripHtml = '';
+    for (var i = 0; i < DAYS.length; i++) {
+      var st = getDayCompletion(i, false);
+      var cls = 'day-pill';
+      if (i === todayIdx) cls += ' is-today';
+      if (i === selectedDayIndex) cls += ' active';
+      if ((!st.rest && st.total > 0) || (st.rest && st.walkDone)) cls += ' has-plan';
+      if ((!st.rest && st.total > 0 && st.done === st.total) || (st.rest && st.walkDone)) cls += ' is-done';
+      stripHtml += '<button type="button" class="' + cls + '" data-day-idx="' + i + '" role="tab" aria-selected="' + (i === selectedDayIndex ? 'true' : 'false') + '">' +
+        '<span>' + esc(DAYS[i].short) + '</span>' +
+        '<span class="day-dot" aria-hidden="true"></span>' +
+      '</button>';
+    }
+    stripEl.innerHTML = stripHtml;
+
+    var curDay = DAYS[selectedDayIndex];
+    var rawInfo = getDayCompletion(selectedDayIndex, false);
+    var info = getDayCompletion(selectedDayIndex, true);
+    var isToday = selectedDayIndex === todayIdx;
+
+    document.getElementById('oggiTitle').textContent = isToday
+      ? 'Routine di oggi (' + curDay.label + ')'
+      : 'Routine di ' + curDay.label;
+    document.getElementById('oggiSubtitle').textContent = rawInfo.rest
+      ? 'Giorno di riposo attivo'
+      : (seatedOnlyMode ? info.total + ' esercizi da seduto (su ' + rawInfo.total + ')' : info.total + ' esercizi previsti');
+
+    var progressWrap = document.getElementById('oggiProgressWrap');
+    var modeBar = document.getElementById('oggiModeBar');
+    var seatedBanner = document.getElementById('seatedBanner');
+    var resetBtn = document.getElementById('btnResetDay');
+    var wellnessCard = document.getElementById('wellnessCard');
+    var listEl = document.getElementById('oggiList');
+
+    // Sync seated & level button states
+    var seatedBtn = document.getElementById('btnToggleSeated');
+    seatedBtn.setAttribute('aria-pressed', seatedOnlyMode ? 'true' : 'false');
+    seatedBtn.textContent = seatedOnlyMode ? '🪑 Modalità seduto: ATTIVA' : '🪑 Solo da seduto';
+
+    var lvlBtn = document.getElementById('btnToggleLevel');
+    lvlBtn.textContent = isAdvancedLevel() ? '🎯 Livello: Allenato' : '🎯 Livello: Principiante';
+
+    if (rawInfo.rest || rawInfo.total === 0) {
+      progressWrap.style.display = 'none';
+      modeBar.style.display = 'none';
+      seatedBanner.style.display = 'none';
+      resetBtn.style.display = 'none';
+      wellnessCard.style.display = 'none';
+
+      if (rawInfo.rest) {
+        var walkTxt = getWalkRangeText();
+        listEl.innerHTML =
+          '<div class="card empty-box">' +
+            '<p style="font-size:1.12rem;font-weight:700;color:var(--text);margin:0 0 8px;">Giorno di riposo attivo</p>' +
+            '<p style="margin:0 0 8px;">Il recupero è parte dell\'allenamento. Se te la senti, fai una passeggiata a passo comodo di ' + esc(walkTxt) + ' per allenare cuore e fiato.</p>' +
+            '<button type="button" class="walk-btn' + (rawInfo.walkDone ? ' done' : '') + '" id="btnToggleWalk" aria-pressed="' + (rawInfo.walkDone ? 'true' : 'false') + '">' +
+              (rawInfo.walkDone ? '✓ Passeggiata di oggi completata!' : '🚶 Segna passeggiata fatta (' + esc(walkTxt) + ')') +
+            '</button>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-edit-day="' + esc(curDay.key) + '">Modifica questo giorno</button>' +
+          '</div>';
+      } else {
+        listEl.innerHTML =
+          '<div class="card empty-box">' +
+            '<p style="font-size:1.1rem;font-weight:700;color:var(--text);margin:0 0 8px;">Nessun esercizio in programma</p>' +
+            '<p style="margin:0 0 14px;">Puoi aggiungere esercizi a questo giorno dalla sezione Scheda.</p>' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-edit-day="' + esc(curDay.key) + '">Modifica questo giorno</button>' +
+          '</div>';
+      }
+      return;
+    }
+
+    progressWrap.style.display = 'block';
+    modeBar.style.display = 'flex';
+    seatedBanner.style.display = seatedOnlyMode ? 'flex' : 'none';
+    resetBtn.style.display = 'inline-flex';
+    wellnessCard.style.display = 'block';
+
+    var pct = info.total > 0 ? Math.round((info.done / info.total) * 100) : 0;
+    document.getElementById('oggiProgressText').textContent = info.done + ' / ' + info.total + ' completati';
+    document.getElementById('oggiProgressPct').textContent = pct + '%';
+    document.getElementById('oggiProgressFill').style.width = pct + '%';
+
+    var checks = state.checksByDate[info.dateKey] || {};
+    var html = '';
+    if (info.items.length === 0) {
+      html = '<div class="card empty-box">Nessun esercizio da seduto previsto in questo giorno. Tocca "Torna a tutti" per vedere la scheda completa.</div>';
+    } else {
+      for (var k = 0; k < info.items.length; k++) {
+        var ex = findExercise(info.items[k]);
+        if (!ex) continue;
+        var isDone = !!checks[ex.id];
+        var hasVideo = isSafeHttpUrl(ex.videoUrl);
+        var isStrength = ex.category === 'Forza';
+        var exSec = getExSeconds(ex);
+        var exTgt = getExTarget(ex);
+        var restSec = getRestSeconds();
+
+        var actionsHtml = '<div class="ex-actions">';
+        if (exSec > 0) {
+          actionsHtml += '<button type="button" class="btn btn-secondary btn-sm" data-start-timer="' + esc(ex.id) + '">⏱️ Timer (' + esc(formatMMSS(exSec)) + ')</button>';
+        }
+        if (isStrength) {
+          actionsHtml += '<button type="button" class="btn btn-warn btn-sm" data-rest-45="1">☕ Pausa ' + restSec + 's</button>';
+        }
+        actionsHtml += '<button type="button" class="btn btn-info btn-sm" data-speak-ex="' + esc(ex.id) + '">🔊 Ascolta</button>';
+        if (hasVideo) {
+          actionsHtml += '<a class="btn btn-video btn-sm" href="' + esc(ex.videoUrl.trim()) + '" target="_blank" rel="noopener noreferrer">▶ Video</a>';
+        }
+        actionsHtml += '</div>';
+
+        html += '<article class="ex-item' + (isDone ? ' done' : '') + '">' +
+          '<div class="ex-top">' +
+            '<button type="button" class="check-btn" data-toggle-check="' + esc(ex.id) + '" aria-pressed="' + (isDone ? 'true' : 'false') + '" aria-label="Segna ' + esc(ex.name) + ' come ' + (isDone ? 'non completato' : 'completato') + '">' +
+              (isDone ? '✓' : '') +
+            '</button>' +
+            '<div class="ex-body">' +
+              '<div class="ex-content-row">' +
+                '<div class="ex-text-col">' +
+                  '<h3 class="ex-name">' + esc(ex.name) + '</h3>' +
+                  '<div class="ex-meta">' +
+                    '<span class="badge">' + esc(ex.category) + '</span>' +
+                    '<span class="badge badge-target">' + esc(exTgt) + '</span>' +
+                    (ex.seated ? '<span class="badge badge-seated">🪑 Seduto</span>' : '') +
+                  '</div>' +
+                  (ex.desc ? '<p class="ex-desc">' + esc(ex.desc) + '</p>' : '') +
+                '</div>' +
+                '<button type="button" class="ex-illus-btn" data-preview-ex="' + esc(ex.id) + '" aria-label="Ingrandisci immagine di ' + esc(ex.name) + '" title="Tocca per ingrandire">' +
+                  getExerciseSvg(ex.id) +
+                  '<span class="ex-illus-zoom" aria-hidden="true">🔍</span>' +
+                '</button>' +
+              '</div>' +
+              (ex.note ? '<p class="ex-note">💡 ' + esc(ex.note) + '</p>' : '') +
+              actionsHtml +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+    }
+    listEl.innerHTML = html;
+
+    // Render wellness feedback for selected date
+    var fb = state.feedbackByDate[info.dateKey] || { mood: '', note: '' };
+    var moodBtns = document.querySelectorAll('#moodGrid .mood-btn');
+    for (var m = 0; m < moodBtns.length; m++) {
+      moodBtns[m].classList.toggle('selected', moodBtns[m].getAttribute('data-mood') === fb.mood);
+    }
+    document.getElementById('wellnessNote').value = fb.note || '';
+  }
+
+  // Render: Scheda settimanale
+  function renderScheda() {
+    var completedDays = 0;
+    var plannedDays = 0;
+    var walksDone = 0;
+    var html = '';
+
+    for (var i = 0; i < DAYS.length; i++) {
+      var d = DAYS[i];
+      var info = getDayCompletion(i, false);
+      var fb = state.feedbackByDate[info.dateKey];
+      if (!info.rest && info.total > 0) {
+        plannedDays++;
+        if (info.done === info.total) completedDays++;
+      } else if (info.rest && info.walkDone) {
+        walksDone++;
+      }
+
+      var statusBadge = '';
+      if (info.rest) {
+        statusBadge = info.walkDone
+          ? '<span class="badge" style="background:#dcfce7;color:#166534;">✓ Passeggiata fatta</span>'
+          : '<span class="badge badge-rest">Riposo attivo</span>';
+      } else if (info.total === 0) {
+        statusBadge = '<span class="badge badge-target">Vuoto</span>';
+      } else if (info.done === info.total) {
+        statusBadge = '<span class="badge" style="background:#dcfce7;color:#166534;">✓ Completato (' + info.done + '/' + info.total + ')</span>';
+      } else {
+        statusBadge = '<span class="badge">' + info.done + '/' + info.total + ' completati</span>';
+      }
+
+      var listHtml = '';
+      if (!info.rest && info.items.length > 0) {
+        listHtml = '<ul class="week-ex-list">';
+        for (var j = 0; j < info.items.length; j++) {
+          var ex = findExercise(info.items[j]);
+          if (ex) {
+            listHtml += '<li><strong>' + esc(ex.name) + '</strong> — ' + esc(getExTarget(ex)) + '</li>';
+          }
+        }
+        listHtml += '</ul>';
+      } else if (info.rest) {
+        listHtml = '<p style="margin:0;font-size:0.9rem;color:var(--text-muted);">Giornata dedicata al recupero: consigliata una passeggiata di ' + esc(getWalkRangeText()) + ' a passo comodo.</p>';
+      }
+
+      var fbHtml = '';
+      if (fb && (fb.mood || fb.note)) {
+        fbHtml = '<div class="week-feedback"><strong>Diario:</strong> ' +
+          (fb.mood ? esc(MOOD_LABELS[fb.mood] || fb.mood) : '') +
+          (fb.mood && fb.note ? ' · ' : '') +
+          (fb.note ? esc(fb.note) : '') +
+        '</div>';
+      }
+
+      html += '<div class="card week-card">' +
+        '<div class="week-card-head">' +
+          '<div>' +
+            '<h3 class="week-day-name">' + esc(d.label) + (i === getTodayDayIndex() ? ' (Oggi)' : '') + '</h3>' +
+            '<div style="margin-top:4px;">' + statusBadge + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-secondary btn-sm" data-open-day="' + i + '">Apri</button>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-edit-day="' + esc(d.key) + '">Modifica</button>' +
+          '</div>' +
+        '</div>' +
+        listHtml +
+        fbHtml +
+      '</div>';
+    }
+
+    document.getElementById('weekSummary').textContent =
+      'Livello ' + (isAdvancedLevel() ? 'Allenato' : 'Principiante') + ' · Questa settimana: ' + completedDays + '/' + plannedDays + ' allenamenti completati' +
+      (walksDone > 0 ? ' · ' + walksDone + ' passeggiata' + (walksDone > 1 ? 'e' : '') : '') + '.';
+    document.getElementById('weekList').innerHTML = html;
+  }
+
+  // Render: Archivio Esercizi
+  function renderCategorySelects() {
+    var filterEl = document.getElementById('filterCategory');
+    var curVal = filterEl.value || '';
+    var fHtml = '<option value="">Tutte le categorie</option>';
+    var formHtml = '';
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      fHtml += '<option value="' + esc(CATEGORIES[i]) + '">' + esc(CATEGORIES[i]) + '</option>';
+      formHtml += '<option value="' + esc(CATEGORIES[i]) + '">' + esc(CATEGORIES[i]) + '</option>';
+    }
+    filterEl.innerHTML = fHtml;
+    filterEl.value = curVal;
+    document.getElementById('exCategory').innerHTML = formHtml;
+  }
+
+  function renderArchive() {
+    var query = (document.getElementById('searchExercise').value || '').trim().toLowerCase();
+    var cat = document.getElementById('filterCategory').value || '';
+
+    var filtered = state.exercises.filter(function (ex) {
+      if (cat && ex.category !== cat) return false;
+      if (query) {
+        var hay = (ex.name + ' ' + ex.desc + ' ' + ex.target + ' ' + ex.category).toLowerCase();
+        if (hay.indexOf(query) === -1) return false;
+      }
+      return true;
+    });
+
+    var container = document.getElementById('exerciseArchiveList');
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="card empty-box">Nessun esercizio trovato con questi filtri.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var ex = filtered[i];
+      var hasVideo = isSafeHttpUrl(ex.videoUrl);
+      html += '<article class="card">' +
+        '<div class="ex-content-row">' +
+          '<button type="button" class="ex-illus-btn" data-preview-ex="' + esc(ex.id) + '" aria-label="Ingrandisci immagine di ' + esc(ex.name) + '" title="Tocca per ingrandire">' +
+            getExerciseSvg(ex.id) +
+            '<span class="ex-illus-zoom" aria-hidden="true">🔍</span>' +
+          '</button>' +
+          '<div class="ex-text-col">' +
+            '<h3 class="ex-name">' + esc(ex.name) + '</h3>' +
+            '<div class="ex-meta">' +
+              '<span class="badge">' + esc(ex.category) + '</span>' +
+              '<span class="badge badge-target">' + esc(getExTarget(ex)) + '</span>' +
+              (ex.seated ? '<span class="badge badge-seated">🪑 Seduto</span>' : '') +
+              (getExSeconds(ex) > 0 ? '<span class="badge badge-target">⏱️ ' + esc(formatMMSS(getExSeconds(ex))) + '</span>' : '') +
+            '</div>' +
+            (ex.desc ? '<p class="ex-desc">' + esc(ex.desc) + '</p>' : '') +
+            (ex.note ? '<p class="ex-note">💡 ' + esc(ex.note) + '</p>' : '') +
+            '<div class="ex-actions">' +
+              (hasVideo ? '<a class="btn btn-video btn-sm" href="' + esc(ex.videoUrl.trim()) + '" target="_blank" rel="noopener noreferrer">▶ Video</a>' : '') +
+              '<button type="button" class="btn btn-secondary btn-sm" data-edit-ex="' + esc(ex.id) + '">Modifica</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" data-del-ex="' + esc(ex.id) + '">Elimina</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }
+    container.innerHTML = html;
+  }
+
+  function renderAll() {
+    document.getElementById('headerDate').textContent = formatItalianDate(new Date());
+    if (activeView === 'oggi') renderOggi();
+    if (activeView === 'scheda') renderScheda();
+    if (activeView === 'esercizi') renderArchive();
+  }
+
+  // Printable sheet builder
+  function printWeeklySchedule() {
+    var lvlLabel = isAdvancedLevel() ? 'Allenato' : 'Principiante';
+    var html = '<h1 class="print-title">Esercizi a Casa — Scheda Settimanale (' + esc(lvlLabel) + ')</h1>' +
+      '<p class="print-sub">Stampato il ' + esc(formatItalianDate(new Date())) + '</p>';
+
+    for (var i = 0; i < DAYS.length; i++) {
+      var d = DAYS[i];
+      var plan = state.schedule[d.key] || { rest: true, items: [] };
+      html += '<div class="print-day"><h3>' + esc(d.label) + (plan.rest ? ' — Riposo attivo' : '') + '</h3>';
+      if (plan.rest) {
+        html += '<p style="margin:0;font-size:9.5pt;">Giorno di recupero: consigliata una passeggiata a passo comodo di ' + esc(getWalkRangeText()) + '.</p>';
+      } else {
+        html += '<div class="print-ex-grid">';
+        for (var j = 0; j < plan.items.length; j++) {
+          var ex = findExercise(plan.items[j]);
+          if (!ex) continue;
+          html += '<div class="print-ex-card">' +
+            '<div class="print-ex-svg">' + getExerciseSvg(ex.id) + '</div>' +
+            '<div class="print-ex-info">' +
+              '<strong>' + (j + 1) + '. ' + esc(ex.name) + '</strong><br>' +
+              '<span>' + esc(ex.category) + ' · ' + esc(getExTarget(ex)) + '</span>' +
+              (ex.note ? '<br><em>Nota: ' + esc(ex.note) + '</em>' : '') +
+            '</div>' +
+          '</div>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    html += '<div class="print-safety"><strong>Promemoria sicurezza:</strong> usa sempre una sedia stabile senza rotelle o una parete come appoggio. Non trattenere mai il respiro durante lo sforzo: espira quando ti alzi o spingi, inspira nel ritorno. Fermati subito in caso di dolore acuto, capogiri o affanno eccessivo.</div>';
+
+    document.getElementById('printSheet').innerHTML = html;
+    window.print();
+  }
+
+  // Modals helpers
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+  }
+  function closeModal(id) {
+    if (id === 'modalGuided') {
+      stopGuidedTimer();
+      stopVoiceCommands();
+      guidedAutoMode = false;
+      guidedInTransition = false;
+    }
+    stopSpeech();
+    document.getElementById(id).classList.remove('open');
+  }
+
+  // Helper: speak arbitrary short announcement
+  function speakText(txt) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'it-IT';
+      u.rate = 0.94;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  // Estimated comfortable duration for hands-free automatic mode
+  function getGuidedAutoSeconds(ex) {
+    if (!ex) return 45;
+    var baseSec = getExSeconds(ex);
+    var tgt = (getExTarget(ex) || '').toLowerCase();
+    if (baseSec > 0) {
+      if (tgt.indexOf('per lato') !== -1) {
+        return baseSec * 2 + 10;
+      }
+      return baseSec;
+    }
+    if (ex.category === 'Forza') {
+      return isAdvancedLevel() ? 150 : 120;
+    }
+    return isAdvancedLevel() ? 60 : 45;
+  }
+
+  function updateGuidedHandsFreeUI() {
+    var autoBtn = document.getElementById('btnGuidedAuto');
+    autoBtn.setAttribute('aria-pressed', guidedAutoMode ? 'true' : 'false');
+    autoBtn.textContent = guidedAutoMode ? '🤖 Automatico: ON' : '🤖 Automatico: OFF';
+    autoBtn.classList.toggle('btn-active-mode', guidedAutoMode);
+    autoBtn.classList.toggle('btn-secondary', !guidedAutoMode);
+
+    var vBtn = document.getElementById('btnGuidedVoice');
+    vBtn.setAttribute('aria-pressed', voiceCmdActive ? 'true' : 'false');
+    vBtn.textContent = voiceCmdActive ? '🎤 Comandi vocali: ON' : '🎤 Comandi vocali: OFF';
+    vBtn.classList.toggle('btn-active-mode', voiceCmdActive);
+    vBtn.classList.toggle('btn-secondary', !voiceCmdActive);
+    document.getElementById('guidedVoiceStatus').style.display = voiceCmdActive ? 'block' : 'none';
+  }
+
+  function stopVoiceCommands() {
+    voiceCmdActive = false;
+    if (voiceRecognition) {
+      try { voiceRecognition.onend = null; voiceRecognition.stop(); } catch (e) {}
+      voiceRecognition = null;
+    }
+    updateGuidedHandsFreeUI();
+  }
+
+  function startVoiceCommands() {
+    var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      showToast('Comandi vocali non supportati su questo browser: usa la modalità Automatica.');
+      return;
+    }
+    stopVoiceCommands();
+    try {
+      var rec = new SpeechRec();
+      rec.lang = 'it-IT';
+      rec.continuous = true;
+      rec.interimResults = false;
+      rec.onresult = function (event) {
+        if ('speechSynthesis' in window && window.speechSynthesis.speaking) return;
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          if (!event.results[i].isFinal) continue;
+          var heard = (event.results[i][0].transcript || '').trim().toLowerCase();
+          if (!heard) continue;
+          if (/\b(avanti|fatto|prossimo|prossima|vai|ok|finito)\b/.test(heard)) {
+            showToast('🎤 Comando: Avanti');
+            completeGuidedCurrentAndAdvance();
+          } else if (/\b(indietro|precedente)\b/.test(heard)) {
+            if (guidedIndex > 0) {
+              showToast('🎤 Comando: Indietro');
+              guidedIndex--;
+              renderGuidedStep();
+            }
+          } else if (/\b(pausa|ferma|stop)\b/.test(heard)) {
+            showToast('🎤 Comando: Pausa');
+            stopGuidedTimer();
+            updateGuidedTimerUI();
+          } else if (/\b(riprendi|avvia)\b/.test(heard)) {
+            showToast('🎤 Comando: Riprendi');
+            resumeGuidedTimer();
+          } else if (/\b(ripeti|ascolta|leggi)\b/.test(heard)) {
+            var curEx = findExercise(guidedItems[guidedIndex]);
+            if (curEx) speakExercise(curEx, document.getElementById('btnGuidedSpeak'));
+          }
+        }
+      };
+      rec.onerror = function (ev) {
+        if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) {
+          showToast('Permesso microfono negato. Usa la modalità Automatica.');
+          stopVoiceCommands();
+        }
+      };
+      rec.onend = function () {
+        if (voiceCmdActive && document.getElementById('modalGuided').classList.contains('open')) {
+          try { rec.start(); } catch (e) {}
+        }
+      };
+      rec.start();
+      voiceRecognition = rec;
+      voiceCmdActive = true;
+      updateGuidedHandsFreeUI();
+      showToast('Comandi vocali attivi: dì "Avanti" o "Fatto".');
+    } catch (e) {
+      showToast('Impossibile avviare il microfono su questo browser.');
+      stopVoiceCommands();
+    }
+  }
+
+  // Guided Session logic
+  function stopGuidedTimer() {
+    if (gTimerInterval) {
+      clearInterval(gTimerInterval);
+      gTimerInterval = null;
+    }
+    gTimerRunning = false;
+  }
+
+  function updateGuidedTimerUI() {
+    var disp = document.getElementById('guidedTimerDisplay');
+    disp.textContent = formatMMSS(gTimerRemaining);
+    disp.classList.toggle('finished', gTimerRemaining === 0 && !gTimerRunning);
+    document.getElementById('btnGTStart').style.display = gTimerRunning ? 'none' : 'inline-flex';
+    document.getElementById('btnGTPause').style.display = gTimerRunning ? 'inline-flex' : 'none';
+  }
+
+  function startGuidedTimer(sec, label, autoRun) {
+    stopGuidedTimer();
+    gTimerInitial = sec > 0 ? sec : 45;
+    gTimerRemaining = gTimerInitial;
+    document.getElementById('guidedTimerLabel').textContent = label || 'Timer';
+    document.getElementById('guidedTimerWrap').style.display = 'block';
+    updateGuidedTimerUI();
+    if (autoRun) resumeGuidedTimer();
+  }
+
+  function markGuidedExerciseDone(exId) {
+    var dateKey = getDateKeyForWeekDay(selectedDayIndex);
+    if (!state.checksByDate[dateKey]) state.checksByDate[dateKey] = {};
+    state.checksByDate[dateKey][exId] = true;
+    saveState();
+    renderOggi();
+  }
+
+  function completeGuidedCurrentAndAdvance() {
+    var exId = guidedItems[guidedIndex];
+    if (exId) markGuidedExerciseDone(exId);
+
+    if (guidedIndex < guidedItems.length - 1) {
+      guidedIndex++;
+      renderGuidedStep();
+    } else {
+      if (guidedAutoMode) speakText('Sessione completata, ottimo lavoro!');
+      closeModal('modalGuided');
+      showToast('Ottimo lavoro! Sessione completata 🎉');
+      var wc = document.getElementById('wellnessCard');
+      if (wc) wc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function resumeGuidedTimer() {
+    if (gTimerRunning) return;
+    if (gTimerRemaining <= 0) gTimerRemaining = gTimerInitial;
+    gTimerRunning = true;
+    updateGuidedTimerUI();
+    gTimerInterval = setInterval(function () {
+      gTimerRemaining--;
+      if (gTimerRemaining <= 0) {
+        gTimerRemaining = 0;
+        stopGuidedTimer();
+        updateGuidedTimerUI();
+        playBeep();
+
+        if (guidedAutoMode) {
+          if (!guidedInTransition) {
+            var curId = guidedItems[guidedIndex];
+            if (curId) markGuidedExerciseDone(curId);
+            if (guidedIndex < guidedItems.length - 1) {
+              guidedInTransition = true;
+              var nextEx = findExercise(guidedItems[guidedIndex + 1]);
+              var nextName = nextEx ? nextEx.name : 'prossimo esercizio';
+              speakText('Ottimo! Preparati per: ' + nextName);
+              startGuidedTimer(10, 'Pausa preparazione · Tra poco: ' + nextName, true);
+            } else {
+              speakText('Sessione completata, ottimo lavoro!');
+              closeModal('modalGuided');
+              showToast('Ottimo lavoro! Sessione completata 🎉');
+              var wc = document.getElementById('wellnessCard');
+              if (wc) wc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          } else {
+            guidedInTransition = false;
+            guidedIndex++;
+            renderGuidedStep();
+          }
+        } else {
+          showToast('Tempo scaduto!');
+        }
+      } else {
+        updateGuidedTimerUI();
+      }
+    }, 1000);
+  }
+
+  function startGuidedSession() {
+    var info = getDayCompletion(selectedDayIndex, true);
+    if (!info.items.length) {
+      showToast('Nessun esercizio da avviare.');
+      return;
+    }
+    guidedItems = info.items.slice();
+    var checks = state.checksByDate[info.dateKey] || {};
+    guidedIndex = 0;
+    for (var i = 0; i < guidedItems.length; i++) {
+      if (!checks[guidedItems[i]]) {
+        guidedIndex = i;
+        break;
+      }
+    }
+    guidedAutoMode = false;
+    guidedInTransition = false;
+    updateGuidedHandsFreeUI();
+    renderGuidedStep();
+    openModal('modalGuided');
+  }
+
+  function renderGuidedStep() {
+    stopSpeech();
+    stopGuidedTimer();
+    guidedInTransition = false;
+    document.getElementById('guidedTimerWrap').style.display = 'none';
+
+    var ex = findExercise(guidedItems[guidedIndex]);
+    if (!ex) return;
+
+    var total = guidedItems.length;
+    document.getElementById('guidedStepMeta').textContent =
+      'Esercizio ' + (guidedIndex + 1) + ' di ' + total + ' · ' + ex.category;
+    document.getElementById('guidedTitle').textContent = ex.name;
+    document.getElementById('guidedProgressFill').style.width =
+      Math.round(((guidedIndex + 1) / total) * 100) + '%';
+    document.getElementById('guidedSvgBox').innerHTML = getExerciseSvg(ex.id);
+    document.getElementById('guidedMeta').innerHTML =
+      '<span class="badge">' + esc(ex.category) + '</span>' +
+      '<span class="badge badge-target">' + esc(getExTarget(ex)) + '</span>' +
+      (ex.seated ? '<span class="badge badge-seated">🪑 Seduto</span>' : '');
+    document.getElementById('guidedDesc').textContent = ex.desc || '';
+
+    var noteEl = document.getElementById('guidedNote');
+    if (ex.note) {
+      noteEl.textContent = '💡 ' + ex.note;
+      noteEl.style.display = 'block';
+    } else {
+      noteEl.style.display = 'none';
+    }
+
+    var restSec = getRestSeconds();
+    var restBtn = document.getElementById('btnGuidedRest45');
+    restBtn.textContent = '☕ Pausa ' + restSec + 's';
+    restBtn.style.display = ex.category === 'Forza' ? 'inline-flex' : 'none';
+
+    var exSec = getExSeconds(ex);
+    var exTimerBtn = document.getElementById('btnGuidedExTimer');
+    if (exSec > 0) {
+      exTimerBtn.textContent = '⏱️ Timer (' + formatMMSS(exSec) + ')';
+      exTimerBtn.style.display = 'inline-flex';
+    } else {
+      exTimerBtn.style.display = 'none';
+    }
+
+    var vidBtn = document.getElementById('guidedVideoBtn');
+    if (isSafeHttpUrl(ex.videoUrl)) {
+      vidBtn.href = ex.videoUrl.trim();
+      vidBtn.style.display = 'inline-flex';
+    } else {
+      vidBtn.style.display = 'none';
+    }
+
+    document.getElementById('btnGuidedPrev').disabled = guidedIndex === 0;
+    document.getElementById('btnGuidedNext').textContent =
+      guidedIndex === total - 1 ? '🎉 Fatto, termina!' : '✓ Fatto, prossimo →';
+
+    if (guidedAutoMode) {
+      var autoSec = getGuidedAutoSeconds(ex);
+      speakText(ex.name + '. ' + getExTarget(ex) + '.');
+      startGuidedTimer(autoSec, 'Modalità automatica · ' + ex.name, true);
+    }
+  }
+
+  // Preview visual guide modal
+  function openPreviewModal(id) {
+    var ex = findExercise(id);
+    if (!ex) return;
+    previewExerciseId = id;
+    document.getElementById('modalPreviewTitle').textContent = ex.name;
+    document.getElementById('previewSvgBox').innerHTML = getExerciseSvg(ex.id);
+    document.getElementById('previewMeta').innerHTML =
+      '<span class="badge">' + esc(ex.category) + '</span>' +
+      '<span class="badge badge-target">' + esc(getExTarget(ex)) + '</span>' +
+      (ex.seated ? '<span class="badge badge-seated">🪑 Seduto</span>' : '');
+    document.getElementById('previewDesc').textContent = ex.desc || '';
+    var noteEl = document.getElementById('previewNote');
+    if (ex.note) {
+      noteEl.textContent = '💡 ' + ex.note;
+      noteEl.style.display = 'block';
+    } else {
+      noteEl.style.display = 'none';
+    }
+    var vidBtn = document.getElementById('previewVideoBtn');
+    if (isSafeHttpUrl(ex.videoUrl)) {
+      vidBtn.href = ex.videoUrl.trim();
+      vidBtn.style.display = 'inline-flex';
+    } else {
+      vidBtn.style.display = 'none';
+    }
+    openModal('modalPreview');
+  }
+
+  // Exercise Add/Edit modal
+  function openExerciseModal(id) {
+    document.getElementById('exFormError').textContent = '';
+    if (id) {
+      var ex = findExercise(id);
+      if (!ex) return;
+      document.getElementById('modalExerciseTitle').textContent = 'Modifica esercizio';
+      document.getElementById('exId').value = ex.id;
+      document.getElementById('exName').value = ex.name;
+      document.getElementById('exCategory').value = ex.category;
+      document.getElementById('exTarget').value = getExTarget(ex);
+      document.getElementById('exSeated').checked = !!ex.seated;
+      document.getElementById('exSeconds').value = getExSeconds(ex);
+      document.getElementById('exVideoUrl').value = ex.videoUrl || '';
+      document.getElementById('exDesc').value = ex.desc || '';
+      document.getElementById('exNote').value = ex.note || '';
+    } else {
+      document.getElementById('modalExerciseTitle').textContent = 'Nuovo esercizio';
+      document.getElementById('exId').value = '';
+      document.getElementById('exName').value = '';
+      document.getElementById('exCategory').value = CATEGORIES[0];
+      document.getElementById('exTarget').value = '';
+      document.getElementById('exSeated').checked = false;
+      document.getElementById('exSeconds').value = '0';
+      document.getElementById('exVideoUrl').value = '';
+      document.getElementById('exDesc').value = '';
+      document.getElementById('exNote').value = '';
+    }
+    openModal('modalExercise');
+    document.getElementById('exName').focus();
+  }
+
+  function saveExerciseForm(e) {
+    e.preventDefault();
+    var id = document.getElementById('exId').value.trim();
+    var name = document.getElementById('exName').value.trim();
+    var category = document.getElementById('exCategory').value;
+    var target = document.getElementById('exTarget').value.trim();
+    var seated = document.getElementById('exSeated').checked;
+    var seconds = parseInt(document.getElementById('exSeconds').value, 10);
+    if (isNaN(seconds) || seconds < 0) seconds = 0;
+    var videoUrl = document.getElementById('exVideoUrl').value.trim();
+    var desc = document.getElementById('exDesc').value.trim();
+    var note = document.getElementById('exNote').value.trim();
+
+    var errEl = document.getElementById('exFormError');
+    if (!name) { errEl.textContent = 'Inserisci il nome dell\'esercizio.'; return; }
+    if (!target) { errEl.textContent = 'Inserisci le serie, ripetizioni o la durata.'; return; }
+    if (videoUrl && !isSafeHttpUrl(videoUrl)) { errEl.textContent = 'Il link video deve iniziare con https:// o http://'; return; }
+
+    var duplicate = state.exercises.some(function (item) {
+      return item.id !== id && item.name.toLowerCase() === name.toLowerCase();
+    });
+    if (duplicate) { errEl.textContent = 'Esiste già un esercizio con questo nome.'; return; }
+
+    if (id) {
+      var ex = findExercise(id);
+      if (ex) {
+        ex.name = name; ex.category = category;
+        if (isAdvancedLevel()) {
+          ex.targetAdvanced = target;
+          ex.secondsAdvanced = seconds;
+        } else {
+          ex.target = target;
+          ex.seconds = seconds;
+        }
+        ex.seated = seated; ex.videoUrl = videoUrl;
+        ex.desc = desc; ex.note = note;
+      }
+      showToast('Esercizio aggiornato.');
+    } else {
+      state.exercises.push({
+        id: 'ex_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: name, category: category, target: target, targetAdvanced: target,
+        seated: seated, seconds: seconds, secondsAdvanced: seconds, videoUrl: videoUrl,
+        desc: desc, note: note
+      });
+      showToast('Nuovo esercizio aggiunto.');
+    }
+
+    saveState();
+    closeModal('modalExercise');
+    renderAll();
+  }
+
+  function deleteExercise(id) {
+    var ex = findExercise(id);
+    if (!ex) return;
+    if (!window.confirm('Vuoi davvero eliminare "' + ex.name + '"? Verrà rimosso anche dalla scheda settimanale.')) return;
+    state.exercises = state.exercises.filter(function (item) { return item.id !== id; });
+    for (var i = 0; i < DAYS.length; i++) {
+      var k = DAYS[i].key;
+      if (state.schedule[k] && Array.isArray(state.schedule[k].items)) {
+        state.schedule[k].items = state.schedule[k].items.filter(function (x) { return x !== id; });
+      }
+    }
+    saveState();
+    renderAll();
+    showToast('Esercizio eliminato.');
+  }
+
+  // Day Schedule Editor Modal
+  function openDayModal(dayKey) {
+    editingDayKey = dayKey;
+    var dayObj = DAYS.filter(function (d) { return d.key === dayKey; })[0];
+    if (!dayObj) return;
+    document.getElementById('modalDayTitle').textContent = 'Modifica ' + dayObj.label;
+
+    var plan = state.schedule[dayKey] || { rest: false, items: [] };
+    document.getElementById('dayIsRest').checked = !!plan.rest;
+
+    var selectedSet = {};
+    var ordered = [];
+    for (var i = 0; i < plan.items.length; i++) {
+      if (findExercise(plan.items[i])) {
+        ordered.push({ id: plan.items[i], checked: true });
+        selectedSet[plan.items[i]] = true;
+      }
+    }
+    for (var j = 0; j < state.exercises.length; j++) {
+      if (!selectedSet[state.exercises[j].id]) {
+        ordered.push({ id: state.exercises[j].id, checked: false });
+      }
+    }
+    editingDayOrder = ordered;
+    renderDayPicker();
+    openModal('modalDay');
+  }
+
+  function renderDayPicker() {
+    var isRest = document.getElementById('dayIsRest').checked;
+    document.getElementById('dayExercisesPickerWrap').style.display = isRest ? 'none' : 'block';
+
+    var html = '';
+    for (var i = 0; i < editingDayOrder.length; i++) {
+      var entry = editingDayOrder[i];
+      var ex = findExercise(entry.id);
+      if (!ex) continue;
+      html += '<div class="sched-pick-item">' +
+        '<input type="checkbox" data-pick-idx="' + i + '" ' + (entry.checked ? 'checked' : '') + ' aria-label="Includi ' + esc(ex.name) + '">' +
+        '<div class="sched-pick-info">' +
+          '<div style="font-weight:700;font-size:0.95rem;">' + esc(ex.name) + '</div>' +
+          '<div style="font-size:0.82rem;color:var(--text-muted);">' + esc(ex.category) + ' · ' + esc(getExTarget(ex)) + '</div>' +
+        '</div>' +
+        '<div class="sched-pick-order">' +
+          '<button type="button" class="btn btn-secondary btn-icon" data-move-up="' + i + '" ' + (i === 0 ? 'disabled' : '') + ' aria-label="Sposta su">↑</button>' +
+          '<button type="button" class="btn btn-secondary btn-icon" data-move-down="' + i + '" ' + (i === editingDayOrder.length - 1 ? 'disabled' : '') + ' aria-label="Sposta giù">↓</button>' +
+        '</div>' +
+      '</div>';
+    }
+    document.getElementById('dayExercisesPicker').innerHTML = html;
+  }
+
+  function saveDayModal() {
+    if (!editingDayKey) return;
+    var isRest = document.getElementById('dayIsRest').checked;
+    var items = [];
+    if (!isRest) {
+      for (var i = 0; i < editingDayOrder.length; i++) {
+        if (editingDayOrder[i].checked) items.push(editingDayOrder[i].id);
+      }
+    }
+    state.schedule[editingDayKey] = { rest: isRest, items: items };
+    saveState();
+    closeModal('modalDay');
+    renderAll();
+    showToast('Scheda del giorno salvata.');
+  }
+
+  // Backup Export / Import
+  function exportBackup() {
+    var payload = JSON.stringify(state, null, 2);
+    var blob = new Blob([payload], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    var today = getDateKeyForWeekDay(getTodayDayIndex());
+    a.href = url;
+    a.download = 'esercizi-casa-backup-' + today + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast('Backup JSON scaricato.');
+  }
+
+  function handleImportFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed = safeParse(reader.result);
+      if (!parsed || !Array.isArray(parsed.exercises) || !parsed.schedule) {
+        showToast('File non valido: formato backup non riconosciuto.');
+        return;
+      }
+      if (!window.confirm('Ripristinare questo backup? I dati attuali verranno sostituiti.')) return;
+      state = {
+        version: APP_VERSION,
+        exercises: parsed.exercises,
+        schedule: parsed.schedule,
+        checksByDate: parsed.checksByDate && typeof parsed.checksByDate === 'object' ? parsed.checksByDate : {},
+        walksByDate: parsed.walksByDate && typeof parsed.walksByDate === 'object' ? parsed.walksByDate : {},
+        feedbackByDate: parsed.feedbackByDate && typeof parsed.feedbackByDate === 'object' ? parsed.feedbackByDate : {},
+        settings: parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : { level: 'principiante', fontSize: 'normal', sound: true }
+      };
+      if (!state.settings.level) state.settings.level = 'principiante';
+      saveState();
+      applySettings();
+      renderAll();
+      showToast('Backup ripristinato correttamente.');
+    };
+    reader.readAsText(file);
+  }
+
+  function debounce(fn, ms) {
+    var t = null;
+    return function () {
+      var args = arguments;
+      clearTimeout(t);
+      t = setTimeout(function () { fn.apply(null, args); }, ms);
+    };
+  }
+
+  // Event listeners
+  function bindEvents() {
+    var navBtns = document.querySelectorAll('.nav-btn');
+    for (var i = 0; i < navBtns.length; i++) {
+      navBtns[i].addEventListener('click', function () {
+        switchView(this.getAttribute('data-view'), true);
+      });
+    }
+
+    window.addEventListener('popstate', function (e) {
+      var v = (e.state && e.state.view) || (window.location.hash ? window.location.hash.replace('#', '') : 'oggi');
+      switchView(v, false);
+    });
+
+    // Guide modal triggers
+    document.getElementById('btnOpenGuideTop').addEventListener('click', function () {
+      openModal('modalGuide');
+    });
+    document.getElementById('btnOpenGuideSettings').addEventListener('click', function () {
+      openModal('modalGuide');
+    });
+
+    // Top Timer
+    document.getElementById('btnToggleTimerTop').addEventListener('click', function () {
+      var panel = document.getElementById('timerPanel');
+      if (panel.style.display === 'none') {
+        panel.style.display = 'block';
+        updateTimerUI();
+      } else {
+        pauseTimer();
+        panel.style.display = 'none';
+      }
+    });
+    document.getElementById('btnCloseTimer').addEventListener('click', function () {
+      pauseTimer();
+      document.getElementById('timerPanel').style.display = 'none';
+    });
+    document.getElementById('btnTimerStart').addEventListener('click', startTimer);
+    document.getElementById('btnTimerPause').addEventListener('click', pauseTimer);
+    document.getElementById('btnTimerReset').addEventListener('click', resetTimer);
+    document.getElementById('timerPresets').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-sec]');
+      if (!btn) return;
+      var sec = parseInt(btn.getAttribute('data-sec'), 10);
+      openTimer(sec, 'Timer ' + formatMMSS(sec), false);
+    });
+
+    // Day strip
+    document.getElementById('dayStrip').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-day-idx]');
+      if (!btn) return;
+      selectedDayIndex = parseInt(btn.getAttribute('data-day-idx'), 10);
+      renderOggi();
+    });
+
+    // Guided & Seated mode buttons
+    document.getElementById('btnStartGuided').addEventListener('click', startGuidedSession);
+    document.getElementById('btnToggleSeated').addEventListener('click', function () {
+      seatedOnlyMode = !seatedOnlyMode;
+      renderOggi();
+      showToast(seatedOnlyMode ? 'Modalità solo da seduto attivata.' : 'Mostrati tutti gli esercizi.');
+    });
+    document.getElementById('btnDisableSeated').addEventListener('click', function () {
+      seatedOnlyMode = false;
+      renderOggi();
+    });
+    document.getElementById('btnToggleLevel').addEventListener('click', function () {
+      state.settings.level = isAdvancedLevel() ? 'principiante' : 'allenato';
+      saveState();
+      applySettings();
+      renderAll();
+      showToast('Livello impostato su: ' + (isAdvancedLevel() ? 'Allenato' : 'Principiante'));
+    });
+
+    // Guided modal controls
+    document.getElementById('btnCloseGuided').addEventListener('click', function () {
+      closeModal('modalGuided');
+    });
+    document.getElementById('btnGuidedAuto').addEventListener('click', function () {
+      guidedAutoMode = !guidedAutoMode;
+      guidedInTransition = false;
+      updateGuidedHandsFreeUI();
+      if (guidedAutoMode) {
+        var ex = findExercise(guidedItems[guidedIndex]);
+        if (ex) {
+          speakText('Modalità automatica attiva. ' + ex.name + '. ' + getExTarget(ex));
+          startGuidedTimer(getGuidedAutoSeconds(ex), 'Modalità automatica · ' + ex.name, true);
+        }
+        showToast('Modalità automatica attiva (senza mani).');
+      } else {
+        stopGuidedTimer();
+        stopSpeech();
+        document.getElementById('guidedTimerWrap').style.display = 'none';
+        showToast('Modalità automatica disattivata.');
+      }
+    });
+    document.getElementById('btnGuidedVoice').addEventListener('click', function () {
+      if (voiceCmdActive) {
+        stopVoiceCommands();
+        showToast('Comandi vocali disattivati.');
+      } else {
+        startVoiceCommands();
+      }
+    });
+    document.getElementById('btnGuidedSpeak').addEventListener('click', function () {
+      var ex = findExercise(guidedItems[guidedIndex]);
+      if (ex) speakExercise(ex, this);
+    });
+    document.getElementById('btnGuidedRest45').addEventListener('click', function () {
+      var rs = getRestSeconds();
+      guidedInTransition = false;
+      startGuidedTimer(rs, 'Pausa tra le serie (' + rs + 's)', true);
+    });
+    document.getElementById('btnGuidedExTimer').addEventListener('click', function () {
+      var ex = findExercise(guidedItems[guidedIndex]);
+      guidedInTransition = false;
+      if (ex) startGuidedTimer(getExSeconds(ex) || 30, ex.name, true);
+    });
+    document.getElementById('btnGTStart').addEventListener('click', resumeGuidedTimer);
+    document.getElementById('btnGTPause').addEventListener('click', function () {
+      stopGuidedTimer();
+      updateGuidedTimerUI();
+    });
+    document.getElementById('btnGTAdd15').addEventListener('click', function () {
+      gTimerRemaining += 15;
+      updateGuidedTimerUI();
+      showToast('+15 secondi aggiunti.');
+    });
+    document.getElementById('btnGTReset').addEventListener('click', function () {
+      stopGuidedTimer();
+      gTimerRemaining = gTimerInitial;
+      updateGuidedTimerUI();
+    });
+    document.getElementById('btnGuidedPrev').addEventListener('click', function () {
+      if (guidedIndex > 0) {
+        guidedIndex--;
+        renderGuidedStep();
+      }
+    });
+    document.getElementById('btnGuidedNext').addEventListener('click', completeGuidedCurrentAndAdvance);
+
+    // Preview modal speak
+    document.getElementById('btnPreviewSpeak').addEventListener('click', function () {
+      var ex = findExercise(previewExerciseId);
+      if (ex) speakExercise(ex, this);
+    });
+
+    // Oggi list delegation
+    document.getElementById('oggiList').addEventListener('click', function (e) {
+      var walkBtn = e.target.closest('#btnToggleWalk');
+      if (walkBtn) {
+        var dk = getDateKeyForWeekDay(selectedDayIndex);
+        state.walksByDate[dk] = !state.walksByDate[dk];
+        saveState();
+        renderOggi();
+        showToast(state.walksByDate[dk] ? 'Passeggiata registrata! Bravo!' : 'Passeggiata rimossa.');
+        return;
+      }
+      var chk = e.target.closest('[data-toggle-check]');
+      if (chk) {
+        var exId = chk.getAttribute('data-toggle-check');
+        var dateKey = getDateKeyForWeekDay(selectedDayIndex);
+        if (!state.checksByDate[dateKey]) state.checksByDate[dateKey] = {};
+        state.checksByDate[dateKey][exId] = !state.checksByDate[dateKey][exId];
+        saveState();
+        renderOggi();
+        return;
+      }
+      var tmr = e.target.closest('[data-start-timer]');
+      if (tmr) {
+        var ex = findExercise(tmr.getAttribute('data-start-timer'));
+        if (ex) openTimer(getExSeconds(ex) || 30, ex.name, false);
+        return;
+      }
+      var restBtn = e.target.closest('[data-rest-45]');
+      if (restBtn) {
+        var rs = getRestSeconds();
+        openTimer(rs, 'Pausa tra le serie (' + rs + 's)', true);
+        return;
+      }
+      var spk = e.target.closest('[data-speak-ex]');
+      if (spk) {
+        var exS = findExercise(spk.getAttribute('data-speak-ex'));
+        if (exS) speakExercise(exS, spk);
+        return;
+      }
+      var prev = e.target.closest('[data-preview-ex]');
+      if (prev) {
+        openPreviewModal(prev.getAttribute('data-preview-ex'));
+        return;
+      }
+      var editD = e.target.closest('[data-edit-day]');
+      if (editD) {
+        openDayModal(editD.getAttribute('data-edit-day'));
+      }
+    });
+
+    // Wellness diary events
+    document.getElementById('moodGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-mood]');
+      if (!btn) return;
+      var dk = getDateKeyForWeekDay(selectedDayIndex);
+      if (!state.feedbackByDate[dk]) state.feedbackByDate[dk] = { mood: '', note: '' };
+      var chosen = btn.getAttribute('data-mood');
+      state.feedbackByDate[dk].mood = state.feedbackByDate[dk].mood === chosen ? '' : chosen;
+      saveState();
+      renderOggi();
+      if (state.feedbackByDate[dk].mood) showToast('Feedback salvato nel diario.');
+    });
+    document.getElementById('wellnessNote').addEventListener('input', debounce(function () {
+      var dk = getDateKeyForWeekDay(selectedDayIndex);
+      if (!state.feedbackByDate[dk]) state.feedbackByDate[dk] = { mood: '', note: '' };
+      state.feedbackByDate[dk].note = document.getElementById('wellnessNote').value.trim();
+      saveState();
+    }, 300));
+
+    // Reset day checks
+    document.getElementById('btnResetDay').addEventListener('click', function () {
+      var dayLabel = DAYS[selectedDayIndex].label;
+      if (!window.confirm('Azzerare tutte le spunte di ' + dayLabel + '?')) return;
+      var dateKey = getDateKeyForWeekDay(selectedDayIndex);
+      state.checksByDate[dateKey] = {};
+      saveState();
+      renderOggi();
+      showToast('Spunte azzerate.');
+    });
+
+    // Print buttons
+    document.getElementById('btnPrintScheda').addEventListener('click', printWeeklySchedule);
+    document.getElementById('btnPrintFromSettings').addEventListener('click', printWeeklySchedule);
+
+    // Week list actions
+    document.getElementById('weekList').addEventListener('click', function (e) {
+      var openBtn = e.target.closest('[data-open-day]');
+      if (openBtn) {
+        selectedDayIndex = parseInt(openBtn.getAttribute('data-open-day'), 10);
+        switchView('oggi', true);
+        return;
+      }
+      var editBtn = e.target.closest('[data-edit-day]');
+      if (editBtn) {
+        openDayModal(editBtn.getAttribute('data-edit-day'));
+      }
+    });
+
+    // Archive filters & actions
+    document.getElementById('searchExercise').addEventListener('input', debounce(renderArchive, 200));
+    document.getElementById('filterCategory').addEventListener('change', renderArchive);
+    document.getElementById('btnAddExercise').addEventListener('click', function () {
+      openExerciseModal(null);
+    });
+    document.getElementById('exerciseArchiveList').addEventListener('click', function (e) {
+      var prev = e.target.closest('[data-preview-ex]');
+      if (prev) { openPreviewModal(prev.getAttribute('data-preview-ex')); return; }
+      var editBtn = e.target.closest('[data-edit-ex]');
+      if (editBtn) { openExerciseModal(editBtn.getAttribute('data-edit-ex')); return; }
+      var delBtn = e.target.closest('[data-del-ex]');
+      if (delBtn) { deleteExercise(delBtn.getAttribute('data-del-ex')); }
+    });
+
+    document.getElementById('formExercise').addEventListener('submit', saveExerciseForm);
+    document.getElementById('dayIsRest').addEventListener('change', renderDayPicker);
+    document.getElementById('btnSaveDay').addEventListener('click', saveDayModal);
+
+    document.getElementById('dayExercisesPicker').addEventListener('change', function (e) {
+      var idx = e.target.getAttribute('data-pick-idx');
+      if (idx !== null) editingDayOrder[parseInt(idx, 10)].checked = e.target.checked;
+    });
+    document.getElementById('dayExercisesPicker').addEventListener('click', function (e) {
+      var up = e.target.closest('[data-move-up]');
+      if (up) {
+        var i = parseInt(up.getAttribute('data-move-up'), 10);
+        if (i > 0) {
+          var tmp = editingDayOrder[i - 1];
+          editingDayOrder[i - 1] = editingDayOrder[i];
+          editingDayOrder[i] = tmp;
+          renderDayPicker();
+        }
+        return;
+      }
+      var dn = e.target.closest('[data-move-down]');
+      if (dn) {
+        var j = parseInt(dn.getAttribute('data-move-down'), 10);
+        if (j < editingDayOrder.length - 1) {
+          var tmp2 = editingDayOrder[j + 1];
+          editingDayOrder[j + 1] = editingDayOrder[j];
+          editingDayOrder[j] = tmp2;
+          renderDayPicker();
+        }
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var closeBtn = e.target.closest('[data-close-modal]');
+      if (closeBtn) closeModal(closeBtn.getAttribute('data-close-modal'));
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal('modalGuide');
+        closeModal('modalGuided');
+        closeModal('modalPreview');
+        closeModal('modalExercise');
+        closeModal('modalDay');
+        return;
+      }
+      if (document.getElementById('modalGuided').classList.contains('open')) {
+        var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        if (e.code === 'Space' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          completeGuidedCurrentAndAdvance();
+        } else if (e.key === 'ArrowLeft' && guidedIndex > 0) {
+          e.preventDefault();
+          guidedIndex--;
+          renderGuidedStep();
+        }
+      }
+    });
+
+    // Settings & Backup
+    document.getElementById('optLevel').addEventListener('change', function () {
+      state.settings.level = this.value === 'allenato' ? 'allenato' : 'principiante';
+      saveState();
+      renderAll();
+      showToast('Livello impostato su: ' + (isAdvancedLevel() ? 'Allenato' : 'Principiante'));
+    });
+    document.getElementById('optFontSize').addEventListener('change', function () {
+      state.settings.fontSize = this.value;
+      saveState();
+      applySettings();
+    });
+    document.getElementById('optSound').addEventListener('change', function () {
+      state.settings.sound = this.checked;
+      saveState();
+    });
+    document.getElementById('btnExportJson').addEventListener('click', exportBackup);
+    document.getElementById('btnImportJson').addEventListener('click', function () {
+      document.getElementById('importFileInput').value = '';
+      document.getElementById('importFileInput').click();
+    });
+    document.getElementById('importFileInput').addEventListener('change', function () {
+      if (this.files && this.files[0]) handleImportFile(this.files[0]);
+    });
+    document.getElementById('btnResetDefaults').addEventListener('click', function () {
+      if (!window.confirm('Ripristinare gli esercizi e la scheda settimanale predefiniti? Le personalizzazioni correnti verranno sovrascritte.')) return;
+      state = getDefaultState();
+      saveState();
+      applySettings();
+      renderAll();
+      showToast('Programma predefinito ripristinato.');
+    });
+  }
+
+  // PWA Install & Service Worker Update management
+  var deferredInstallPrompt = null;
+  var waitingWorker = null;
+  var swRegistration = null;
+  var refreshingForUpdate = false;
+
+  function isAppInstalled() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  }
+
+  function isIosDevice() {
+    return /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+  }
+
+  function updateInstallButtons() {
+    var topBtn = document.getElementById('btnInstallTop');
+    var card = document.getElementById('installCard');
+    var cardText = document.getElementById('installCardText');
+    var installed = isAppInstalled();
+
+    if (installed) {
+      topBtn.style.display = 'none';
+      card.style.display = 'none';
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      topBtn.style.display = 'inline-flex';
+      card.style.display = 'block';
+      cardText.innerHTML = 'Installa <strong>Esercizi a Casa</strong> sulla schermata Home per aprirla a schermo intero come una vera app, anche senza internet.';
+    } else if (isIosDevice()) {
+      topBtn.style.display = 'inline-flex';
+      card.style.display = 'block';
+      cardText.innerHTML = 'Su iPhone o iPad tocca l\'icona <strong>Condividi</strong> in basso nel browser e poi <strong>"Aggiungi alla schermata Home"</strong>.';
+    } else {
+      topBtn.style.display = 'none';
+      card.style.display = 'none';
+    }
+  }
+
+  function triggerPwaInstall() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Installazione avviata!');
+        }
+        deferredInstallPrompt = null;
+        updateInstallButtons();
+      }).catch(function () {
+        deferredInstallPrompt = null;
+        updateInstallButtons();
+      });
+    } else if (isIosDevice()) {
+      window.alert('Per installare su iPhone/iPad:\n1. Tocca il pulsante Condividi (quadrato con freccia verso l\'alto) in Safari.\n2. Scorri e tocca "Aggiungi alla schermata Home".');
+    }
+  }
+
+  function showUpdateBanner(worker) {
+    waitingWorker = worker;
+    document.getElementById('updateBanner').classList.add('show');
+  }
+
+  function initPwa() {
+    updateInstallButtons();
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      updateInstallButtons();
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredInstallPrompt = null;
+      updateInstallButtons();
+      showToast('App installata correttamente!');
+    });
+
+    document.getElementById('btnInstallTop').addEventListener('click', triggerPwaInstall);
+    document.getElementById('btnInstallSettings').addEventListener('click', triggerPwaInstall);
+
+    document.getElementById('btnApplyUpdate').addEventListener('click', function () {
+      if (waitingWorker) {
+        waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        window.location.reload();
+      }
+    });
+
+    document.getElementById('btnCheckUpdate').addEventListener('click', function () {
+      if (!swRegistration) {
+        showToast('Controllo aggiornamenti disponibile quando l\'app è pubblicata online (HTTPS).');
+        return;
+      }
+      swRegistration.update().then(function () {
+        if (swRegistration.waiting) {
+          showUpdateBanner(swRegistration.waiting);
+        } else {
+          showToast('Hai già l\'ultima versione disponibile.');
+        }
+      }).catch(function () {
+        showToast('Impossibile verificare ora (sei offline?).');
+      });
+    });
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').then(function (reg) {
+        swRegistration = reg;
+        if (reg.waiting && navigator.serviceWorker.controller) {
+          showUpdateBanner(reg.waiting);
+        }
+        reg.addEventListener('updatefound', function () {
+          var newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', function () {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              showUpdateBanner(newWorker);
+            }
+          });
+        });
+      }).catch(function () {});
+
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (refreshingForUpdate) return;
+        refreshingForUpdate = true;
+        window.location.reload();
+      });
+    }
+  }
+
+  function init() {
+    renderCategorySelects();
+    applySettings();
+    bindEvents();
+    initPwa();
+    var initialHash = window.location.hash ? window.location.hash.replace('#', '') : 'oggi';
+    switchView(initialHash, false);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
